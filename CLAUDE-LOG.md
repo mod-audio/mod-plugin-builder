@@ -267,3 +267,20 @@ Sessions 2026-09-30 → 2026-10-02. No changes to this repo's code; this entry r
   Gossiper loads (the HMI fix); notify/CV "I guess yes" (João), not checked closely.
 - Tetr4 2.17 regression run on the Dwarf (`test-tetr4.sh`): 4 factory presets load with the right DIP grids and labels,
   switching and bypass OK, 0 xruns. The Dwarf now has this local Tetr4 build installed instead of the store one.
+
+## 2026-12-02 — João (joao@mod.audio), MacBook (Apple Silicon) — jtbassmidi (JTBassMIDI), new, beta
+
+- New `plugins/package/jtbassmidi/jtbassmidi.mk`, a copy of `jtbasssynth.mk` (same author, same plain C + Makefile
+  with `install INSTALL_DIR=`). Pin `c0b47b3f6890d9ab4b720f79aee4cccbd7feef17` (jtemple967/JTBassMIDI `main`,
+  2026-10-25). Bundle `JTBassMIDI.lv2`.
+- JTBassMIDI by Jonas Temple (jtemple0967 on the forum, t/13596): bass-to-MIDI converter, companion to JTBassSynth.
+  Licence GPL-3.0 (`LICENSE`, TTL `doap:license`); brand "JT", label "Bass MIDI"; version 1.0.
+- Target: **beta** (`"stable": false`). No presets, port groups or documentation file (soft for beta, flagged).
+- Built locally (`~/mod-workdir-logs/build-jtbassmidi.sh`, Docker `mpbi_<platform>` under Colima) for moddwarf-new,
+  modduox-new, modduo-new: all OK, no compiler warnings.
+- `~/mod-workdir-logs/test-jtbassmidi.sh` on the local builds, 128 frames, new board (Gain2x2 only), wired in series
+  (capture_1 → JTBassMIDI → Gain2x2 In1+In2, direct lines removed); 6 controls swept, Hold on in Normal/Latch/Stack
+  with Release, Enabled off/on, worst case, bypass ×4; GUI complete (9 controls + footswitch), no broken images.
+  Dwarf v1.14.0.3373: 0 xruns, DSP max 24.8% (baseline 13.9%). Duo X v1.14.0.3370: 0 xruns, max 10.0% (7.3%).
+  Duo v1.14.0.3364: 1 xrun counted when the plugin was added, none after; max 20.4% (13.3%).
+- Not yet done: João's listen check (bass → JTBassMIDI → FluidStrings on the MIDI out); left for later.
