@@ -1,0 +1,25 @@
+--- a/bundle/nhe-taj-mahal.lv2/modgui/manual.html
++++ b/bundle/nhe-taj-mahal.lv2/modgui/manual.html
+@@ -0,0 +1,11 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++<meta charset="utf-8">
++<title>Manual</title>
++<meta http-equiv="refresh" content="0; url=https://mod-audio.github.io/NHE-Taj-Mahal/nhe-taj-mahal/2.6/manual.html">
++</head>
++<body>
++<p>The manual is online: <a href="https://mod-audio.github.io/NHE-Taj-Mahal/nhe-taj-mahal/2.6/manual.html">https://mod-audio.github.io/NHE-Taj-Mahal/nhe-taj-mahal/2.6/manual.html</a></p>
++</body>
++</html>
+--- a/bundle/nhe-taj-mahal.lv2/modgui.ttl
++++ b/bundle/nhe-taj-mahal.lv2/modgui.ttl
+@@ -8,7 +8,7 @@
+         modgui:stylesheet <modgui/stylesheet-tajmahal.css> ;
+         modgui:screenshot <modgui/screenshot-tajmahal.png> ;
+         modgui:thumbnail <modgui/thumbnail-tajmahal.png> ;
+-        modgui:documentation <modgui/manual.pdf> ;
++        modgui:documentation <modgui/manual.html> ;
+         modgui:brand "New Horizon" ;
+         modgui:label "Taj Mahal" ;
+         modgui:port
