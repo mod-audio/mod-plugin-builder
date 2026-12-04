@@ -13,8 +13,8 @@
 #
 ######################################
 
-NHE_TAJ_MAHAL_VERSION = f87e733eb5413f45bbf567d6beed890a3b2a6b33
-NHE_TAJ_MAHAL_SITE = https://github.com/Kiwooky/NHE-Taj-Mahal.git
+NHE_TAJ_MAHAL_VERSION = 518996e17b168ed9e62d9b868192867e7c7c5482
+NHE_TAJ_MAHAL_SITE = https://github.com/mod-audio/NHE-Taj-Mahal.git
 NHE_TAJ_MAHAL_SITE_METHOD = git
 NHE_TAJ_MAHAL_GIT_SUBMODULES = y
 # fetch git submodules (DPF), as MOD's own packages do (mod-plugin-builder)
@@ -30,6 +30,8 @@ endef
 
 define NHE_TAJ_MAHAL_INSTALL_TARGET_CMDS
 	$(NHE_TAJ_MAHAL_TARGET_MAKE) install DESTDIR=$(TARGET_DIR) PREFIX=/usr
+	# the manual is online (01_online-manual.patch links to it), so the PDF does not go to the device
+	rm -f $(TARGET_DIR)/usr/lib/lv2/nhe-taj-mahal.lv2/modgui/manual.pdf
 endef
 
 $(eval $(generic-package))

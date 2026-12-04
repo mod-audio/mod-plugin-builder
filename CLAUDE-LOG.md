@@ -284,3 +284,17 @@ Sessions 2026-09-30 → 2026-10-02. No changes to this repo's code; this entry r
   Dwarf v1.14.0.3373: 0 xruns, DSP max 24.8% (baseline 13.9%). Duo X v1.14.0.3370: 0 xruns, max 10.0% (7.3%).
   Duo v1.14.0.3364: 1 xrun counted when the plugin was added, none after; max 20.4% (13.3%).
 - Not yet done: João's listen check (bass → JTBassMIDI → FluidStrings on the MIDI out); left for later.
+
+## 2026-12-03 — João (joao@mod.audio), MacBook (Apple Silicon) — Taj Mahal + Taj Mahal Stereo: 1.0.6 / 1.0.4, MOD's fork, online manual
+
+- Branch `joao/taj-mahal-main`, for the main-store promotion. Both recipes: `_SITE` → `mod-audio/NHE-Taj-Mahal`, pin `f87e733` → `518996e`
+  (Niels' 1.0.6 / Stereo 1.0.4 = 2.6 / 2.4 on units: port groups, manual, `mod:brand`, no `.dylib`).
+- `01_online-manual.patch` (both): `modgui:documentation` opens `modgui/manual.html`, a page that forwards to the manual for that
+  version on https://mod-audio.github.io/NHE-Taj-Mahal/. The author's PDF is left out of the bundle. João, 2026-12-03: HTML manual
+  (no PDF waiver), online, link added in the recipe; a pull request to Niels follows after the unit test.
+- Built for moddwarf-new, modduox-new and modduo-new. **Not tested on a unit, not merged, not published.**
+- 2026-12-04: the same patch adds `modgui:discussionURL` (the plugin's forum thread; João: every plugin, beta included). Rebuilt for
+  the three platforms. Dwarf v1.14.0.3373, 128 frames, wired in series: both 0 xruns, DSP avg ~21% (empty board ~11%), 7 presets load,
+  bypass OK, "See documentation" opens the online manual, "See discussion" links to the thread. João's listen check (Dwarf): mono
+  and stereo OK. Same test on Duo X v1.14.0.3370 (DSP avg ~12%, empty board 6-7%) and Duo v1.14.0.3364 (~24%, empty board ~12%):
+  0 xruns, 7 presets load, both buttons OK. Not published yet.
