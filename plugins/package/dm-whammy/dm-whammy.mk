@@ -4,7 +4,7 @@
 #
 ######################################
 
-DM_WHAMMY_VERSION = d8541ec399fe70c3ba26768d8ef88fd254e339d7
+DM_WHAMMY_VERSION = 2bcc1149acc732088efbd2a1545d2cb566fdd0a8
 DM_WHAMMY_SITE = https://github.com/davemollen/dm-Whammy.git
 DM_WHAMMY_SITE_METHOD = git
 DM_WHAMMY_BUNDLES = dm-Whammy.lv2

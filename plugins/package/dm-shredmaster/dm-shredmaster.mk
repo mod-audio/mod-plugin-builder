@@ -4,7 +4,7 @@
 #
 ######################################
 
-DM_SHREDMASTER_VERSION = 5e3959b5ee048d2910e81cf78ce31e9c93a7f2e3
+DM_SHREDMASTER_VERSION = b1fcf6869d6ddeed6fa37117295cfab1edbf75fe
 DM_SHREDMASTER_SITE = https://github.com/davemollen/dm-Shredmaster.git
 DM_SHREDMASTER_SITE_METHOD = git
 DM_SHREDMASTER_BUNDLES = dm-Shredmaster.lv2

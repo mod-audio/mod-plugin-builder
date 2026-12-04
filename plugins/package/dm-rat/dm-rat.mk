@@ -4,7 +4,7 @@
 #
 ######################################
 
-DM_RAT_VERSION = 31dc91e50433da4e2c8fa0ed36a41dd2b2fcf2c0
+DM_RAT_VERSION = ff23a816f19bc92ef455e53e5074e66d2d2254a7
 DM_RAT_SITE = https://github.com/davemollen/dm-Rat.git
 DM_RAT_SITE_METHOD = git
 DM_RAT_BUNDLES = dm-Rat.lv2
