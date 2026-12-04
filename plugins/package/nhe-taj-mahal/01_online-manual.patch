@@ -14,12 +14,13 @@
 +</html>
 --- a/bundle/nhe-taj-mahal.lv2/modgui.ttl
 +++ b/bundle/nhe-taj-mahal.lv2/modgui.ttl
-@@ -8,7 +8,7 @@
+@@ -8,7 +8,8 @@
          modgui:stylesheet <modgui/stylesheet-tajmahal.css> ;
          modgui:screenshot <modgui/screenshot-tajmahal.png> ;
          modgui:thumbnail <modgui/thumbnail-tajmahal.png> ;
 -        modgui:documentation <modgui/manual.pdf> ;
 +        modgui:documentation <modgui/manual.html> ;
++        modgui:discussionURL <https://forum.mod.audio/t/new-nhe-plugin-taj-mahal-massive-ethereal-grainy-reverb/13554> ;
          modgui:brand "New Horizon" ;
          modgui:label "Taj Mahal" ;
          modgui:port

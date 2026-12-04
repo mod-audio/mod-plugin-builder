@@ -293,3 +293,7 @@ Sessions 2026-09-30 → 2026-10-02. No changes to this repo's code; this entry r
   version on https://mod-audio.github.io/NHE-Taj-Mahal/. The author's PDF is left out of the bundle. João, 2026-12-03: HTML manual
   (no PDF waiver), online, link added in the recipe; a pull request to Niels follows after the unit test.
 - Built for moddwarf-new, modduox-new and modduo-new. **Not tested on a unit, not merged, not published.**
+- 2026-12-04: the same patch adds `modgui:discussionURL` (the plugin's forum thread; João: every plugin, beta included). Rebuilt for
+  the three platforms. Dwarf v1.14.0.3373, 128 frames, wired in series: both 0 xruns, DSP avg ~21% (empty board ~11%), 7 presets load,
+  bypass OK, "See documentation" opens the online manual, "See discussion" links to the thread. João's listen check: mono OK (build
+  before the forum link; only `modgui.ttl` changed since), stereo pending. Duo X and Duo not tested yet. Not merged, not published.
