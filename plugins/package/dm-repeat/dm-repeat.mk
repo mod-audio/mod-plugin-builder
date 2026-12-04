@@ -4,7 +4,7 @@
 #
 ######################################
 
-DM_REPEAT_VERSION = ebe7d6f1ea3e0412169e8356a153c7c0e4fb770d
+DM_REPEAT_VERSION = 70cfa12f2b80407b7b15c0e220cc285ed226a8fe
 DM_REPEAT_SITE = https://github.com/davemollen/dm-Repeat.git
 DM_REPEAT_SITE_METHOD = git
 DM_REPEAT_BUNDLES = dm-Repeat.lv2

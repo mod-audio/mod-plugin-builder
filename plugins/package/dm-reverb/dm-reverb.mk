@@ -4,7 +4,7 @@
 #
 ######################################
 
-DM_REVERB_VERSION = 3ac9bba82f099cf517f55d8c0f84c8aaa12c8ed3
+DM_REVERB_VERSION = d68350a8f20c45febb3478372458d27434793edf
 DM_REVERB_SITE = https://github.com/davemollen/dm-Reverb.git
 DM_REVERB_SITE_METHOD = git
 DM_REVERB_BUNDLES = dm-Reverb.lv2

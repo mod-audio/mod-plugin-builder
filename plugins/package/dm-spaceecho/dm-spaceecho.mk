@@ -4,7 +4,7 @@
 #
 ######################################
 
-DM_SPACEECHO_VERSION = 28f07b2e99ab18639c413d61a206cbe1f94c60e0
+DM_SPACEECHO_VERSION = 5a27c9a32ebf6f5c07f31bd65912ceae7a477e53
 DM_SPACEECHO_SITE = https://github.com/davemollen/dm-SpaceEcho.git
 DM_SPACEECHO_SITE_METHOD = git
 DM_SPACEECHO_BUNDLES = dm-SpaceEcho.lv2
