@@ -4,7 +4,7 @@
 #
 ######################################
 
-DM_TIMEWARP_VERSION = 488399bc8709353a238671bec776fefd2f2f260b
+DM_TIMEWARP_VERSION = 050c05639c79d5eec7b37b6bb7f8581850ec3256
 DM_TIMEWARP_SITE = https://github.com/davemollen/dm-TimeWarp.git
 DM_TIMEWARP_SITE_METHOD = git
 DM_TIMEWARP_BUNDLES = dm-TimeWarp.lv2
