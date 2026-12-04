@@ -295,5 +295,6 @@ Sessions 2026-09-30 → 2026-10-02. No changes to this repo's code; this entry r
 - Built for moddwarf-new, modduox-new and modduo-new. **Not tested on a unit, not merged, not published.**
 - 2026-12-04: the same patch adds `modgui:discussionURL` (the plugin's forum thread; João: every plugin, beta included). Rebuilt for
   the three platforms. Dwarf v1.14.0.3373, 128 frames, wired in series: both 0 xruns, DSP avg ~21% (empty board ~11%), 7 presets load,
-  bypass OK, "See documentation" opens the online manual, "See discussion" links to the thread. João's listen check: mono OK (build
-  before the forum link; only `modgui.ttl` changed since), stereo pending. Duo X and Duo not tested yet. Not merged, not published.
+  bypass OK, "See documentation" opens the online manual, "See discussion" links to the thread. João's listen check (Dwarf): mono
+  and stereo OK. Same test on Duo X v1.14.0.3370 (DSP avg ~12%, empty board 6-7%) and Duo v1.14.0.3364 (~24%, empty board ~12%):
+  0 xruns, 7 presets load, both buttons OK. Not published yet.
