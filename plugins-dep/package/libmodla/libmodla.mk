@@ -22,7 +22,18 @@ else ifeq ($(BR2_SHARED_STATIC_LIBS),y)
 LIBMODLA_SOURCE_EXTRA_SUFFIX = -gcc7
 endif
 
-LIBMODLA_VERSION = v1.3.1
+# Set LIBMODLA_NEEDS_THUMB=y for Rust plugin builds that need the Thumb-enabled ARM-A7 archive.
+ifeq ($(LIBMODLA_SOURCE_SUFFIX),arm-a7)
+	ifeq ($(LIBMODLA_NEEDS_THUMB_FOR_ARM_A7),y)
+		LIBMODLA_VERSION = v1.3.2
+		LIBMODLA_SOURCE_EXTRA_SUFFIX += -thumb
+	else
+		LIBMODLA_VERSION = v1.3.1
+	endif
+else
+	LIBMODLA_VERSION = v1.3.1
+endif
+
 LIBMODLA_SITE = https://download.mod.audio/shared
 LIBMODLA_SOURCE = libmodla-$(LIBMODLA_VERSION)-$(LIBMODLA_SOURCE_SUFFIX)$(LIBMODLA_SOURCE_EXTRA_SUFFIX).tar.gz
 LIBMODLA_INSTALL_STAGING = YES
