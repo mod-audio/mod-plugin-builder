@@ -298,3 +298,10 @@ Sessions 2026-09-30 → 2026-10-02. No changes to this repo's code; this entry r
   bypass OK, "See documentation" opens the online manual, "See discussion" links to the thread. João's listen check (Dwarf): mono
   and stereo OK. Same test on Duo X v1.14.0.3370 (DSP avg ~12%, empty board 6-7%) and Duo v1.14.0.3364 (~24%, empty board ~12%):
   0 xruns, 7 presets load, both buttons OK. Not published yet.
+
+## 2026-12-09 — João (joao@mod.audio), MacBook — max-gen-zwabo: pin for COZMIC 1.0
+
+- `max-gen-zwabo.mk` pins mod-audio/max-gen-plugins `85025a3` (main, was `32ca329`): COZMIC 1.0 (random speed,
+  7 presets, port groups, forum and documentation links, GPL-3.0-or-later; manual on mod-audio/COZMICS Pages). The
+  same pin carries MIRRORZz's licence change (GPL-3.0-or-later), metadata only; MIRRORZz is not republished now.
+- COZMIC goes to the main store with `--bundles zwabo-cozmic.lv2`. Local build and Dwarf test of this pin: next.
