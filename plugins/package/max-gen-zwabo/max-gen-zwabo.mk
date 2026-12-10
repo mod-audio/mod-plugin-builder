@@ -4,7 +4,7 @@
 #
 ######################################
 
-MAX_GEN_ZWABO_VERSION = 85025a3aeb1cb388469a625ce3397851222867be
+MAX_GEN_ZWABO_VERSION = e279c190650993262c5c71a49a72456777f0b6a7
 MAX_GEN_ZWABO_SITE = https://github.com/mod-audio/max-gen-plugins.git
 MAX_GEN_ZWABO_SITE_METHOD = git
 MAX_GEN_ZWABO_BUNDLES = zwabo-cozmic.lv2 zwabo-mirrorz.lv2 zwabo-stuttter.lv2 zwabo-toggle_2in.lv2 zwabo-xfade1to2st.lv2 zwabo-zinvert_phase.lv2 zwabo-ztoggle4.lv2
