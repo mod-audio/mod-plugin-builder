@@ -4,7 +4,7 @@
 #
 ######################################
 
-DM_VIBRATO_VERSION = d7fe46e487e4ae86df6af4a39116e1e381ad1227
+DM_VIBRATO_VERSION = 788c77c28acdd68c1c2b8062b63879e97d126ee2
 DM_VIBRATO_SITE = https://github.com/davemollen/dm-Vibrato.git
 DM_VIBRATO_SITE_METHOD = git
 DM_VIBRATO_BUNDLES = dm-Vibrato.lv2

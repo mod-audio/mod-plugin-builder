@@ -4,7 +4,7 @@
 #
 ######################################
 
-DM_DS1_VERSION = da1510887fddf2931da8256d78f85e0ee09d7e63
+DM_DS1_VERSION = 8c4e2ddb4fa7f573857bf653facfeafc8ecc159a
 DM_DS1_SITE = https://github.com/davemollen/dm-DS1.git
 DM_DS1_SITE_METHOD = git
 DM_DS1_BUNDLES = dm-DS1.lv2

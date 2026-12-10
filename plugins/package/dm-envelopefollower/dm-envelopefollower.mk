@@ -4,7 +4,7 @@
 #
 ######################################
 
-DM_ENVELOPEFOLLOWER_VERSION = 508d1f5c9ad6062445c99396c686fc90d1b43ce6
+DM_ENVELOPEFOLLOWER_VERSION = e406edd54b165137c21335f1f4ed3fc6f53f8235
 DM_ENVELOPEFOLLOWER_SITE = https://github.com/davemollen/dm-EnvelopeFollower.git
 DM_ENVELOPEFOLLOWER_SITE_METHOD = git
 DM_ENVELOPEFOLLOWER_BUNDLES = dm-EnvelopeFollower.lv2

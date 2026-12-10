@@ -4,7 +4,7 @@
 #
 ######################################
 
-DM_GRAINDELAY_VERSION = b1d1664316b034b5e88b7da245ec086d12927afb
+DM_GRAINDELAY_VERSION = d781f3323d213044fb4d72d02f53a1ba3b5ba780
 DM_GRAINDELAY_SITE = https://github.com/davemollen/dm-GrainDelay.git
 DM_GRAINDELAY_SITE_METHOD = git
 DM_GRAINDELAY_BUNDLES = dm-GrainDelay.lv2

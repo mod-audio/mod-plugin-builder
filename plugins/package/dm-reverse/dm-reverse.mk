@@ -4,7 +4,7 @@
 #
 ######################################
 
-DM_REVERSE_VERSION = 67b68d0c084da0f116bff6c230896af39c408faf
+DM_REVERSE_VERSION = a923144b07d21a7197a79146162968d936f4fafa
 DM_REVERSE_SITE = https://github.com/davemollen/dm-Reverse.git
 DM_REVERSE_SITE_METHOD = git
 DM_REVERSE_BUNDLES = dm-Reverse.lv2

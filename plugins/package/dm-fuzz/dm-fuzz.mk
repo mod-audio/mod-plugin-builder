@@ -4,7 +4,7 @@
 #
 ######################################
 
-DM_FUZZ_VERSION = 3399975388f30e3b1cc25bebd926450bd99173f8
+DM_FUZZ_VERSION = 2438c289357a728bd316e65ec113312a29466535
 DM_FUZZ_SITE = https://github.com/davemollen/dm-Fuzz.git
 DM_FUZZ_SITE_METHOD = git
 DM_FUZZ_BUNDLES = dm-Fuzz.lv2
