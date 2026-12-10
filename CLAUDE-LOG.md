@@ -305,3 +305,13 @@ Sessions 2026-09-30 → 2026-10-02. No changes to this repo's code; this entry r
   7 presets, port groups, forum and documentation links, GPL-3.0-or-later; manual on mod-audio/COZMICS Pages). The
   same pin carries MIRRORZz's licence change (GPL-3.0-or-later), metadata only; MIRRORZz is not republished now.
 - COZMIC goes to the main store with `--bundles zwabo-cozmic.lv2`. Local build and Dwarf test of this pin: next.
+
+## 2026-12-10 — João (joao@mod.audio), MacBook — max-gen-zwabo: pin e279c19 (GPL-3.0-only)
+
+- Gianfranco (notes 2026-12-09): the Cycling '74 gen~ header grants "GPL Version 3" with no "or later", so COZMIC and
+  MIRRORZz declare `GPL-3.0-only`. max-gen-plugins #14 (merged, `main` `e279c19`); the pin moves from `85025a3` to
+  `e279c19`, metadata only. MIRRORZz's change reaches the store at its next publish.
+- Local build (moddwarf-new) of `e279c19`: OK, TTL says GPL-3.0-only. Dwarf v1.14.0.3373, 128 frames, default board,
+  wired in series (capture → COZMIC → Gain2x2): 7 presets load, add/remove ×6, control sweep, switches, worst case,
+  bypass: 0 xruns. DSP avg ~19% (empty board 12.3%). GUI: 7 controls, no broken images. Duo X and Duo not retested
+  (they passed `85025a3` on 2026-12-09; only the licence line changed).
