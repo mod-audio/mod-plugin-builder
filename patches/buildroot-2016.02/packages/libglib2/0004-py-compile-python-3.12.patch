@@ -1,0 +1,36 @@
+py-compile: work with Python >= 3.12 (no imp module)
+
+The automake py-compile shipped in the glib 2.46.2 tarball imports imp, which
+Python 3.12 removed (Ubuntu 24.04 / Debian 13 hosts), so host-libglib2 fails at
+install-codegenPYTHON. Fall back to importlib.util; unchanged on older Pythons.
+
+--- a/py-compile	2026-12-10 06:45:50.360686371 +0100
++++ b/py-compile	2026-12-10 06:45:50.370272942 +0100
+@@ -116,7 +116,12 @@
+ fi
+ 
+ $PYTHON -c "
+-import sys, os, py_compile, imp
++import sys, os, py_compile
++try:
++    import imp
++except ImportError:  # Python >= 3.12 has no imp
++    import importlib.util as imp
++    imp.get_tag = lambda: sys.implementation.cache_tag
+ 
+ files = '''$files'''
+ 
+@@ -137,7 +142,12 @@
+ 
+ # this will fail for python < 1.5, but that doesn't matter ...
+ $PYTHON -O -c "
+-import sys, os, py_compile, imp
++import sys, os, py_compile
++try:
++    import imp
++except ImportError:  # Python >= 3.12 has no imp
++    import importlib.util as imp
++    imp.get_tag = lambda: sys.implementation.cache_tag
+ 
+ # pypy does not use .pyo optimization
+ if hasattr(sys, 'pypy_translation_info'):
