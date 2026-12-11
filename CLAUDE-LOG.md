@@ -315,3 +315,12 @@ Sessions 2026-09-30 → 2026-10-02. No changes to this repo's code; this entry r
   wired in series (capture → COZMIC → Gain2x2): 7 presets load, add/remove ×6, control sweep, switches, worst case,
   bypass: 0 xruns. DSP avg ~19% (empty board 12.3%). GUI: 7 controls, no broken images. Duo X and Duo not retested
   (they passed `85025a3` on 2026-12-09; only the licence line changed).
+
+## 2026-12-11 — João (Claude Code, joaomod Mac) — jtbassmidi: mod-audio fork + forum link
+- Source → fork `mod-audio/JTBassMIDI` (created today; pin `c0b47b3` unchanged, identical to the fork's `main`).
+- `01_forum-link.patch`: `modgui:discussionURL <https://forum.mod.audio/t/bass-synth-and-bass-midi-plugins/13596>`;
+  sent to the author as jtemple967/JTBassMIDI#1. Drop the patch at the pin that includes it.
+- Local builds OK (Dwarf, Duo X, Duo); patch applied, link in all three bundles.
+- Dwarf (v1.14.0.3373), 128 frames, new board, in series: 0 new xruns over the whole test, DSP max 24.0% on add,
+  13–17% otherwise; GUI OK; unit reports discussionURL. Duo X / Duo not retested (only a TTL line changed since 12-02).
+- Beta (`"stable": false`); not published yet.
