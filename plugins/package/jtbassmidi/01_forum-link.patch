@@ -1,0 +1,12 @@
+diff --git a/modgui.ttl b/modgui.ttl
+index ebf6b47..0108a8e 100644
+--- a/modgui.ttl
++++ b/modgui.ttl
+@@ -10,6 +10,7 @@
+ 		modgui:thumbnail <modgui/thumbnail-jtbassmidi.png> ;
+ 		modgui:brand "JT" ;
+ 		modgui:label "Bass MIDI" ;
++		modgui:discussionURL <https://forum.mod.audio/t/bass-synth-and-bass-midi-plugins/13596> ;
+ 		modgui:port [
+ 			lv2:index 0 ;
+ 			lv2:symbol "sensitivity" ;
