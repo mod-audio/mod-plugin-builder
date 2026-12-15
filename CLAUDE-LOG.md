@@ -324,3 +324,12 @@ Sessions 2026-09-30 → 2026-10-02. No changes to this repo's code; this entry r
 - Dwarf (v1.14.0.3373), 128 frames, new board, in series: 0 new xruns over the whole test, DSP max 24.0% on add,
   13–17% otherwise; GUI OK; unit reports discussionURL. Duo X / Duo not retested (only a TTL line changed since 12-02).
 - Beta (`"stable": false`); not published yet.
+
+## 2026-12-15 — João, MacBook (Apple Silicon) — new recipe: hvcc-wow (WOW, Jacube)
+- New package `plugins/package/hvcc-wow/hvcc-wow.mk`, a copy of `hvcc-freezer` for `plugins/BatteryNotIncluded-WOW` in
+  `mod-audio/hvcc-plugins`, pinned to `c3fb0703ec9b75bf1c87f200aeb63ce6d7895d5e` (branch `joao/wow`). URI `urn:hvcc:WOW`,
+  bundle `WOW.lv2`. Forum: https://forum.mod.audio/t/wow-wow-flutter/10604
+- Local builds OK for moddwarf-new, modduox-new, modduo-new (`~/mod-workdir-logs/build-wow.sh`, same local-only hvcc
+  0.12.1 and qemu workarounds as Freezer). 32 parameters, same order as the custom TTL (checked against the hvcc 0.12.1
+  DPF output); one undeclared output parameter `test` from the patch, also in Jacube's own build.
+- Licence ISC assumed like Freezer (João), Jacube to confirm before the publish.
