@@ -324,3 +324,25 @@ Sessions 2026-09-30 → 2026-10-02. No changes to this repo's code; this entry r
 - Dwarf (v1.14.0.3373), 128 frames, new board, in series: 0 new xruns over the whole test, DSP max 24.0% on add,
   13–17% otherwise; GUI OK; unit reports discussionURL. Duo X / Duo not retested (only a TTL line changed since 12-02).
 - Beta (`"stable": false`); not published yet.
+
+## 2026-12-15 — João, MacBook (Apple Silicon) — new recipe: hvcc-wow (WOW, Jacube)
+- New package `plugins/package/hvcc-wow/hvcc-wow.mk`, a copy of `hvcc-freezer` for `plugins/BatteryNotIncluded-WOW` in
+  `mod-audio/hvcc-plugins`, pinned to `c3fb0703ec9b75bf1c87f200aeb63ce6d7895d5e` (branch `joao/wow`). URI `urn:hvcc:WOW`,
+  bundle `WOW.lv2`. Forum: https://forum.mod.audio/t/wow-wow-flutter/10604
+- Local builds OK for moddwarf-new, modduox-new, modduo-new (`~/mod-workdir-logs/build-wow.sh`, same local-only hvcc
+  0.12.1 and qemu workarounds as Freezer). 32 parameters, same order as the custom TTL (checked against the hvcc 0.12.1
+  DPF output); one undeclared output parameter `test` from the patch, also in Jacube's own build.
+- Licence ISC assumed like Freezer (João), Jacube to confirm before the publish.
+
+## 2026-12-16 — João, MacBook (Apple Silicon) — hvcc-wow: unit tests on Dwarf, Duo X, Duo
+- Local builds of `d0c0720` (pin `c3fb070`), 128 frames, default board, WOW in series through Gain2x2
+  (`~/mod-workdir-logs/test-wow.sh`). On every unit: 32 controls, 8 port groups, 8 presets load, ISC, forum link,
+  GUI renders (no broken images).
+- Dwarf (v1.14.0.3373): 0 xruns in every step; DSP max 24.6% (Gain2x2 alone 11.7%). The unit held Jacube's 2023 build
+  `/root/.lv2/hvcc-WOW.lv2` with the same URI, which mod-ui merged with ours (19 controls, 12 presets); removed with
+  João's OK, then re-tested.
+- Duo X (v1.14.0.3373): 0 xruns in every step; DSP max 12.6% (Gain2x2 alone 6.8%).
+- Duo (v1.14.0.3364): 0 xruns while running (presets, 96-step control sweep, all at max, bypass); DSP max 32.0%
+  (Gain2x2 alone 12.0%). **1 xrun on every add** of WOW (6/6; Gain2x2 0/6, Freezer 2 on the first add then 0).
+  João: noted, not blocking.
+- Beta (`"stable": false`); not published yet.
