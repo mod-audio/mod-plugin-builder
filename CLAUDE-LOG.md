@@ -333,3 +333,16 @@ Sessions 2026-09-30 → 2026-10-02. No changes to this repo's code; this entry r
   0.12.1 and qemu workarounds as Freezer). 32 parameters, same order as the custom TTL (checked against the hvcc 0.12.1
   DPF output); one undeclared output parameter `test` from the patch, also in Jacube's own build.
 - Licence ISC assumed like Freezer (João), Jacube to confirm before the publish.
+
+## 2026-12-16 — João, MacBook (Apple Silicon) — hvcc-wow: unit tests on Dwarf, Duo X, Duo
+- Local builds of `d0c0720` (pin `c3fb070`), 128 frames, default board, WOW in series through Gain2x2
+  (`~/mod-workdir-logs/test-wow.sh`). On every unit: 32 controls, 8 port groups, 8 presets load, ISC, forum link,
+  GUI renders (no broken images).
+- Dwarf (v1.14.0.3373): 0 xruns in every step; DSP max 24.6% (Gain2x2 alone 11.7%). The unit held Jacube's 2023 build
+  `/root/.lv2/hvcc-WOW.lv2` with the same URI, which mod-ui merged with ours (19 controls, 12 presets); removed with
+  João's OK, then re-tested.
+- Duo X (v1.14.0.3373): 0 xruns in every step; DSP max 12.6% (Gain2x2 alone 6.8%).
+- Duo (v1.14.0.3364): 0 xruns while running (presets, 96-step control sweep, all at max, bypass); DSP max 32.0%
+  (Gain2x2 alone 12.0%). **1 xrun on every add** of WOW (6/6; Gain2x2 0/6, Freezer 2 on the first add then 0).
+  João: noted, not blocking.
+- Beta (`"stable": false`); not published yet.
