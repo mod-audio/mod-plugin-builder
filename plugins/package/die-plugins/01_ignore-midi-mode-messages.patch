@@ -1,0 +1,17 @@
+diff --git a/plugins/a-fluidsynth.lv2/a-fluidsynth.cc b/plugins/a-fluidsynth.lv2/a-fluidsynth.cc
+--- a/plugins/a-fluidsynth.lv2/a-fluidsynth.cc
++++ b/plugins/a-fluidsynth.lv2/a-fluidsynth.cc
+@@ -635,6 +635,13 @@ run (LV2_Handle instance, uint32_t n_samples)
+ 			if (ev->time.frames >= n_samples || self->reinit_in_progress || !enabled) {
+ 				continue;
+ 			}
++			/* Drop MIDI mode messages (CC 124-127: omni off/on, mono, poly). With a non-zero
++			 * value fluidsynth disables every channel outside the new basic-channel group, and
++			 * then ignores all note-offs, pedal-ups and all-sound-off for voices still playing
++			 * there: a drone only a reload clears. Nothing in a pedalboard needs them. */
++			if (ev->body.size == 3 && ((const uint8_t*)(ev + 1))[0] >> 4 == 0xb && ((const uint8_t*)(ev + 1))[1] >= 124) {
++				continue;
++			}
+ 			if (ev->body.size > 3) {
+ 				if (ev->body.size > 11) {
+ 					const uint8_t* const data = (const uint8_t*)(ev + 1);
