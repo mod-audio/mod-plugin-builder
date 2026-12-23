@@ -358,3 +358,7 @@ Sessions 2026-09-30 → 2026-10-02. No changes to this repo's code; this entry r
   orders, random repeats/speed, 16 repeats x4 at 50 ms, 3000 ms half, bypass and toggles: 0 xruns (DSP 15-16%, also
   while adding). GUI draws, power light on. No factory presets (soft for beta). Log:
   `~/mod-workdir-logs/test-arcade-dwarf-3acb4d3.txt`. Not yet: Duo X, Duo, João's listen check.
+- Same test on MOD Duo X v1.14.0.3373 (Jacube's `hvcc-Arcade.lv2` there too, same URI: copied to
+  `~/mod-workdir-logs/jacube-bundles-backup/`, then uninstalled) and MOD Duo v1.14.0.3364 (no Arcade before): 0 xruns
+  in every step on both, also while adding (DSP Duo X ~9%, Duo 17-18%); GUI draws. Logs:
+  `~/mod-workdir-logs/test-arcade-{duox,duo}-3acb4d3.txt`. Left: Jacube's licence answer, João's listen check.
