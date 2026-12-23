@@ -342,3 +342,19 @@ Sessions 2026-09-30 → 2026-10-02. No changes to this repo's code; this entry r
   cycle button 1→7→1, Previous 1→7, bypass ×4, GUI with no broken images: 0 xruns on all three. João checked a
   footswitch on the Dwarf: the cycle button and Next act on the first press.
 - Beta (`"stable": false`); not published yet.
+
+## 2026-12-23 — João (Plugin Manager), MacBook: hvcc-arcade (Arcade, Jacube), new, target BETA
+
+- Source: Jacube's `pd_mod.zip` (Drive, shared 2026-11-12), `arcade/bitcrusher13.pd` and his `hvcc-Arcade.lv2` TTL and
+  modgui, added to `mod-audio/hvcc-plugins` branch `joao/arcade` (`3acb4d3`): 4 port groups (Rate, Stutter, Signal,
+  Pitch), `modgui:discussionURL <https://forum.mod.audio/t/arcade-bitcrusher/10980>` (João), brand/maintainer Jacube,
+  ISC licence as Freezer and WOW: **NOT CONFIRMED by Jacube** (João asked him, waiting; no publish before his answer).
+- Recipe `hvcc-arcade` copied from `hvcc-wow`, pin `3acb4d3`. Local Dwarf build (`~/mod-workdir-logs/build-arcade.sh`,
+  hvcc 0.12.1 from PyPI locally): OK; hvcc's generated TTL and the custom TTL have the same 18 ports (index, symbol).
+- `publish-plugin hvcc-arcade.json --check`: PASSED, no errors, no warnings (bundle Arcade.lv2, `"stable": false`, BETA).
+- MOD Dwarf v1.14.0.3373, 128 frames: Jacube's own `hvcc-Arcade.lv2` (2024, same URI `urn:hvcc:Arcade`, 0.0) uninstalled
+  with João's OK (copy in `~/mod-workdir-logs/jacube-bundles-backup/`). Ours: loads as 0.0, brand Jacube, licence ISC,
+  4 groups, forum link; bit/sample/parallel, pitch -24..+24 and off-when-0, filter/dry/wet, stutter in all 3 modes x 3
+  orders, random repeats/speed, 16 repeats x4 at 50 ms, 3000 ms half, bypass and toggles: 0 xruns (DSP 15-16%, also
+  while adding). GUI draws, power light on. No factory presets (soft for beta). Log:
+  `~/mod-workdir-logs/test-arcade-dwarf-3acb4d3.txt`. Not yet: Duo X, Duo, João's listen check.
