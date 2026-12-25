@@ -1,0 +1,174 @@
+Subject: [PATCH] Helm: free the storage of standalone constants at unload
+
+Router-owned processors are cleaned up by an explicit destroy() call.
+The static constants have no owning router. Give just these values
+non-copyable owners, constructed in place. Regular processors and
+voice clones still share their original port storage.
+
+--- a/helm/mopo/src/value.h
++++ b/helm/mopo/src/value.h
+@@ -43,0 +44,12 @@
++  // These constants feed the graph without joining a processor router.
++  // Only the standalone owner frees the port storage at library unload.
++  // Regular processors and their voice clones keep the router lifetime.
++  template<class Base>
++  class StaticValue final : public Base {
++    public:
++      StaticValue(double value) : Base(value) { }
++      StaticValue(const StaticValue&) = delete;
++      StaticValue& operator=(const StaticValue&) = delete;
++      ~StaticValue() override { this->destroy(); }
++  };
++
+--- a/helm/mopo/src/utils.h
++++ b/helm/mopo/src/utils.h
+@@ -50,9 +50,9 @@
+-    const Value value_zero(0.0);
+-    const Value value_one(1.0);
+-    const Value value_two(2.0);
+-    const Value value_half(0.5);
+-    const Value value_fifth(0.2);
+-    const Value value_tenth(0.1);
+-    const Value value_pi(PI);
+-    const Value value_2pi(2.0 * PI);
+-    const Value value_neg_one(-1.0);
++    const StaticValue<Value> value_zero(0.0);
++    const StaticValue<Value> value_one(1.0);
++    const StaticValue<Value> value_two(2.0);
++    const StaticValue<Value> value_half(0.5);
++    const StaticValue<Value> value_fifth(0.2);
++    const StaticValue<Value> value_tenth(0.1);
++    const StaticValue<Value> value_pi(PI);
++    const StaticValue<Value> value_2pi(2.0 * PI);
++    const StaticValue<Value> value_neg_one(-1.0);
+--- a/helm/mopo/src/reverb.cpp
++++ b/helm/mopo/src/reverb.cpp
+@@ -27 +27 @@
+-    static const Value gain(FIXED_GAIN);
++    static const StaticValue<Value> gain(FIXED_GAIN);
+--- a/helm/src/common/helm_common.h
++++ b/helm/src/common/helm_common.h
+@@ -194,13 +194,13 @@
+-  const mopo::cr::Value synced_freq_ratios[] = {
+-    cr::Value(1.0 / 128.0),
+-    cr::Value(1.0 / 64.0),
+-    cr::Value(1.0 / 32.0),
+-    cr::Value(1.0 / 16.0),
+-    cr::Value(1.0 / 8.0),
+-    cr::Value(1.0 / 4.0),
+-    cr::Value(1.0 / 2.0),
+-    cr::Value(1.0),
+-    cr::Value(2.0),
+-    cr::Value(4.0),
+-    cr::Value(8.0),
+-    cr::Value(16.0),
++  const mopo::StaticValue<cr::Value> synced_freq_ratios[] = {
++    {1.0 / 128.0},
++    {1.0 / 64.0},
++    {1.0 / 32.0},
++    {1.0 / 16.0},
++    {1.0 / 8.0},
++    {1.0 / 4.0},
++    {1.0 / 2.0},
++    {1.0},
++    {2.0},
++    {4.0},
++    {8.0},
++    {16.0},
+--- a/helm/src/synthesis/helm_voice_handler.cpp
++++ b/helm/src/synthesis/helm_voice_handler.cpp
+@@ -45,3 +45,3 @@
+-      cr::Value gain;
+-      cr::Value resonance;
+-      cr::Value midi_cutoff;
++      StaticValue<cr::Value> gain;
++      StaticValue<cr::Value> resonance;
++      StaticValue<cr::Value> midi_cutoff;
+@@ -50,5 +50,5 @@
+-    static const cr::Value formant_filter_types[NUM_FORMANTS] = {
+-      cr::Value(BiquadFilter::kGainedBandPass),
+-      cr::Value(BiquadFilter::kGainedBandPass),
+-      cr::Value(BiquadFilter::kGainedBandPass),
+-      cr::Value(BiquadFilter::kGainedBandPass)
++    static const StaticValue<cr::Value> formant_filter_types[NUM_FORMANTS] = {
++      {BiquadFilter::kGainedBandPass},
++      {BiquadFilter::kGainedBandPass},
++      {BiquadFilter::kGainedBandPass},
++      {BiquadFilter::kGainedBandPass}
+@@ -57,5 +57,5 @@
+-    static const Value formant_a_decibels(-4.0f);
+-    static const Value formant_e_decibels(-2.0f);
+-    static const Value formant_i_decibels(-2.0f);
+-    static const Value formant_o_decibels(-4.0f);
+-    static const Value formant_u_decibels(-2.0f);
++    static const StaticValue<Value> formant_a_decibels(-4.0f);
++    static const StaticValue<Value> formant_e_decibels(-2.0f);
++    static const StaticValue<Value> formant_i_decibels(-2.0f);
++    static const StaticValue<Value> formant_o_decibels(-4.0f);
++    static const StaticValue<Value> formant_u_decibels(-2.0f);
+@@ -64,4 +64,4 @@
+-      {cr::Value(24), cr::Value(10), cr::Value(75.7552343327)},
+-      {cr::Value(18), cr::Value(12), cr::Value(84.5454706023)},
+-      {cr::Value(17), cr::Value(16), cr::Value(100.08500317)},
+-      {cr::Value(16), cr::Value(16), cr::Value(101.645729657)},
++      {{24}, {10}, {75.7552343327}},
++      {{18}, {12}, {84.5454706023}},
++      {{17}, {16}, {100.08500317}},
++      {{16}, {16}, {101.645729657}},
+@@ -71,4 +71,4 @@
+-      {cr::Value(24), cr::Value(10), cr::Value(67.349957715)},
+-      {cr::Value(10), cr::Value(12), cr::Value(92.39951181)},
+-      {cr::Value(12), cr::Value(16), cr::Value(99.7552343327)},
+-      {cr::Value(10), cr::Value(16), cr::Value(103.349957715)},
++      {{24}, {10}, {67.349957715}},
++      {{10}, {12}, {92.39951181}},
++      {{12}, {16}, {99.7552343327}},
++      {{10}, {16}, {103.349957715}},
+@@ -78,4 +78,4 @@
+-      {cr::Value(24), cr::Value(13), cr::Value(61.7825925179)},
+-      {cr::Value(9), cr::Value(12), cr::Value(94.049554095)},
+-      {cr::Value(6), cr::Value(16), cr::Value(101.03821678)},
+-      {cr::Value(4), cr::Value(16), cr::Value(103.618371471)},
++      {{24}, {13}, {61.7825925179}},
++      {{9}, {12}, {94.049554095}},
++      {{6}, {16}, {101.03821678}},
++      {{4}, {16}, {103.618371471}},
+@@ -85,4 +85,4 @@
+-      {cr::Value(24), cr::Value(11), cr::Value(67.349957715)},
+-      {cr::Value(14), cr::Value(12), cr::Value(79.349957715)},
+-      {cr::Value(12), cr::Value(16), cr::Value(99.7552343327)},
+-      {cr::Value(12), cr::Value(16), cr::Value(101.03821678)},
++      {{24}, {11}, {67.349957715}},
++      {{14}, {12}, {79.349957715}},
++      {{12}, {16}, {99.7552343327}},
++      {{12}, {16}, {101.03821678}},
+@@ -92,4 +92,4 @@
+-      {cr::Value(24), cr::Value(11), cr::Value(65.0382167797)},
+-      {cr::Value(4), cr::Value(12), cr::Value(74.3695077237)},
+-      {cr::Value(7), cr::Value(16), cr::Value(100.408607741)},
+-      {cr::Value(10), cr::Value(16), cr::Value(101.645729657)},
++      {{24}, {11}, {65.0382167797}},
++      {{4}, {12}, {74.3695077237}},
++      {{7}, {16}, {100.408607741}},
++      {{10}, {16}, {101.645729657}},
+@@ -382 +382 @@
+-    static const cr::Value sub_transpose(-2 * NOTES_PER_OCTAVE);
++    static const StaticValue<cr::Value> sub_transpose(-2 * NOTES_PER_OCTAVE);
+@@ -577,2 +577,2 @@
+-    static const cr::Value min_db(MIN_GAIN_DB);
+-    static const cr::Value max_db(MAX_GAIN_DB);
++    static const StaticValue<cr::Value> min_db(MIN_GAIN_DB);
++    static const StaticValue<cr::Value> max_db(MAX_GAIN_DB);
+@@ -793 +793 @@
+-    static const cr::Value max_midi_invert(1.0 / (MIDI_SIZE - 1));
++    static const StaticValue<cr::Value> max_midi_invert(1.0 / (MIDI_SIZE - 1));
+@@ -803 +803 @@
+-    static const Value center_adjust(-MIDI_SIZE / 2);
++    static const StaticValue<Value> center_adjust(-MIDI_SIZE / 2);
+--- a/helm/src/synthesis/helm_module.cpp
++++ b/helm/src/synthesis/helm_module.cpp
+@@ -174,2 +174,2 @@
+-    static const Value dotted_ratio(2.0 / 3.0);
+-    static const Value triplet_ratio(3.0 / 2.0);
++    static const StaticValue<Value> dotted_ratio(2.0 / 3.0);
++    static const StaticValue<Value> triplet_ratio(3.0 / 2.0);

@@ -1,0 +1,13 @@
+Subject: [PATCH] mopo: start TriggerWait without a pending trigger
+
+Voice creation clones a TriggerWait before the first waitTrigger call.
+UBSan reports an invalid bool read in the implicit copy constructor.
+Initialize both members so the clone starts idle, including when a
+trigger arrives before the first value.
+
+--- a/helm/mopo/src/trigger_operators.cpp
++++ b/helm/mopo/src/trigger_operators.cpp
+@@ -36,1 +36,2 @@
+-  TriggerWait::TriggerWait() : Processor(kNumInputs, 1) { }
++  TriggerWait::TriggerWait() : Processor(kNumInputs, 1),
++      waiting_(false), trigger_value_(0.0) { }
