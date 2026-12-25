@@ -1,0 +1,23 @@
+Subject: [PATCH] Set the MOD homepage, description and LV2 version for Overglint
+
+Keep the existing URI, signal processing and port layout.
+
+--- a/metadata/overglint.ttl
++++ b/metadata/overglint.ttl
+@@ -6,13 +6,11 @@
+ @prefix units: <http://lv2plug.in/ns/extensions/units#> .
+ @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+-<urn:plugarikehitys:a-stretch> a lv2:Plugin, lv2:DynamicsPlugin, doap:Project ; doap:homepage <https://github.com/awkinnunen/Overglint> ;
++<urn:plugarikehitys:a-stretch> a lv2:Plugin, lv2:DynamicsPlugin, doap:Project ; doap:homepage <https://awkinnunen.github.io/audio-plugins/#overglint> ;
+     mod:brand "awkinnunen" ;
+     mod:label "Overglint" ;
+-    doap:maintainer [ <http://xmlns.com/foaf/0.1/name> "awkinnunen" ; <http://xmlns.com/foaf/0.1/homepage> <https://github.com/awkinnunen/Overglint> ] ;
++    doap:maintainer [ <http://xmlns.com/foaf/0.1/name> "awkinnunen" ; <http://xmlns.com/foaf/0.1/homepage> <https://awkinnunen.github.io/audio-plugins/#overglint> ] ;
+     doap:name "Overglint" ;
+     doap:license <https://spdx.org/licenses/GPL-3.0-or-later.html> ;
+-    rdfs:comment """A four-band parallel audio enhancer with a harmonic exciter and independent Dyno saturation.
+-
+-Overglint adds its own dynamically processed bands to the dry signal. Upper Bands mixes the two high bands into the dry signal to bring out breath and vocal detail. All Bands uses all four bands. Each band has its own switch and threshold. Dyno adds an independent saturation return with Pre, Parallel and Post routing. Raise Dyno Amount to hear it. Mix affects Upward Comp and Exciter.""" ;
++    rdfs:comment "Overglint is a stereo audio enhancer based on the four-band design described in Ray Dolby’s paper “An Audio Noise Reduction System”. It uses upward compression to bring out quiet details. The Exciter adds upper harmonics, while the adaptive saturation stage draws on Airwindows’ Dyno." ;
+     lv2:minorVersion 4 ; lv2:microVersion 0 ; lv2:port
+ [ a lv2:InputPort, lv2:AudioPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "Left In" ],
