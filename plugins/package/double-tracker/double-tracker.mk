@@ -1,5 +1,5 @@
 # Double Tracker for MOD Dwarf, Duo X and Duo
-DOUBLE_TRACKER_VERSION = c55485a5cea24d3a94af517c0d8eda89bea675f5
+DOUBLE_TRACKER_VERSION = 0865caf8d33d1a00ddca4b30336caab79b1bcbf3
 DOUBLE_TRACKER_SITE = $(call github,awkinnunen,Double-Tracker,$(DOUBLE_TRACKER_VERSION))
 DOUBLE_TRACKER_LICENSE = GPL-3.0, ISC
 DOUBLE_TRACKER_LICENSE_FILES = COPYING NOTICES.md dwarf/include/LV2-header-notice.txt
@@ -23,7 +23,6 @@ endef
 define DOUBLE_TRACKER_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/lib/lv2/DoubleTracker.lv2
 	cp -R $(@D)/dwarf/build/stage/DoubleTracker.lv2/. $(TARGET_DIR)/usr/lib/lv2/DoubleTracker.lv2/
-	$(INSTALL) -m 0644 $(@D)/COPYING $(@D)/NOTICES.md $(TARGET_DIR)/usr/lib/lv2/DoubleTracker.lv2/
 endef
 
 $(eval $(generic-package))
