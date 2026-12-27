@@ -1,5 +1,5 @@
 # Helm Bass Synth Suite · HelmBassLiveFast
-HELM_BASS_VERSION = v1.0.0-ui.1
+HELM_BASS_VERSION = v1.2.1
 HELM_BASS_SITE = $(call github,awkinnunen,Helm-Bass-Synth-Suite,$(HELM_BASS_VERSION))
 HELM_BASS_LICENSE = GPL-3.0+, CC-BY-4.0
 HELM_BASS_LICENSE_FILES = COPYING NOTICE.md FACTORY.txt
