@@ -325,6 +325,28 @@ Sessions 2026-09-30 → 2026-10-02. No changes to this repo's code; this entry r
   13–17% otherwise; GUI OK; unit reports discussionURL. Duo X / Duo not retested (only a TTL line changed since 12-02).
 - Beta (`"stable": false`); not published yet.
 
+## 2026-12-15 — João, MacBook (Apple Silicon) — new recipe: hvcc-wow (WOW, Jacube)
+- New package `plugins/package/hvcc-wow/hvcc-wow.mk`, a copy of `hvcc-freezer` for `plugins/BatteryNotIncluded-WOW` in
+  `mod-audio/hvcc-plugins`, pinned to `c3fb0703ec9b75bf1c87f200aeb63ce6d7895d5e` (branch `joao/wow`). URI `urn:hvcc:WOW`,
+  bundle `WOW.lv2`. Forum: https://forum.mod.audio/t/wow-wow-flutter/10604
+- Local builds OK for moddwarf-new, modduox-new, modduo-new (`~/mod-workdir-logs/build-wow.sh`, same local-only hvcc
+  0.12.1 and qemu workarounds as Freezer). 32 parameters, same order as the custom TTL (checked against the hvcc 0.12.1
+  DPF output); one undeclared output parameter `test` from the patch, also in Jacube's own build.
+- Licence ISC assumed like Freezer (João), Jacube to confirm before the publish.
+
+## 2026-12-16 — João, MacBook (Apple Silicon) — hvcc-wow: unit tests on Dwarf, Duo X, Duo
+- Local builds of `d0c0720` (pin `c3fb070`), 128 frames, default board, WOW in series through Gain2x2
+  (`~/mod-workdir-logs/test-wow.sh`). On every unit: 32 controls, 8 port groups, 8 presets load, ISC, forum link,
+  GUI renders (no broken images).
+- Dwarf (v1.14.0.3373): 0 xruns in every step; DSP max 24.6% (Gain2x2 alone 11.7%). The unit held Jacube's 2023 build
+  `/root/.lv2/hvcc-WOW.lv2` with the same URI, which mod-ui merged with ours (19 controls, 12 presets); removed with
+  João's OK, then re-tested.
+- Duo X (v1.14.0.3373): 0 xruns in every step; DSP max 12.6% (Gain2x2 alone 6.8%).
+- Duo (v1.14.0.3364): 0 xruns while running (presets, 96-step control sweep, all at max, bypass); DSP max 32.0%
+  (Gain2x2 alone 12.0%). **1 xrun on every add** of WOW (6/6; Gain2x2 0/6, Freezer 2 on the first add then 0).
+  João: noted, not blocking.
+- Beta (`"stable": false`); not published yet.
+
 ## 2026-12-23 — João (Claude Code, joaomod Mac) — srmourasilva-plugins: Hept7 Switch added (beta), mod-audio fork
 - Hept7 Switch (Paulo Mateus, SrMouraSilva; Apache-2.0) was never in the store (shared through the MOD cloud builder,
   forum t/13716). João, 2026-12-23: new plugin, beta first; the Starless-touch "Edit scene" report in the thread is not
@@ -362,3 +384,14 @@ Sessions 2026-09-30 → 2026-10-02. No changes to this repo's code; this entry r
   `~/mod-workdir-logs/jacube-bundles-backup/`, then uninstalled) and MOD Duo v1.14.0.3364 (no Arcade before): 0 xruns
   in every step on both, also while adding (DSP Duo X ~9%, Duo 17-18%); GUI draws. Logs:
   `~/mod-workdir-logs/test-arcade-{duox,duo}-3acb4d3.txt`. Left: Jacube's licence answer, João's listen check.
+
+
+## 2026-12-30 — João (Mac) — hvcc-wow: ready for beta
+- Jacube confirmed ISC (2026-12-28, to João). João's listen check on the Dwarf: OK. mod-audio/hvcc-plugins#4 merged; pin → `b44c51c`
+  (`main`), WOW's files identical to the tested `c3fb070`. Beta (`"stable": false`); not published yet.
+
+## 2026-12-30 — João (Mac) — hvcc-arcade: ready for beta
+- Jacube confirmed ISC (2026-12-28, to João). João's listen check on the Dwarf: OK. mod-audio/hvcc-plugins#6 merged; pin → `b44c51c`
+  (`main`), Arcade's files identical to the tested `3acb4d3`. Beta (`"stable": false`); not published yet.
+- Both recipes built from `b44c51c` for Dwarf, Duo X, Duo. hvcc builds are not byte-reproducible: the same source built twice gives a
+  `.so` of the same size with some bytes changed, so an md5 can't be used to compare hvcc builds.

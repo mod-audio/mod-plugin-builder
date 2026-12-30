@@ -4,7 +4,7 @@
 #
 ######################################
 
-HVCC_ARCADE_VERSION = 3acb4d37e7789fe1ff0ceb267a7260dac9e9e2d5
+HVCC_ARCADE_VERSION = b44c51c57eda0aa7a4b921813b2798d1ae8ec289
 HVCC_ARCADE_SITE = $(call github,mod-audio,hvcc-plugins,$(HVCC_ARCADE_VERSION))
 HVCC_ARCADE_DEPENDENCIES = dpf hvcc
 HVCC_ARCADE_BUNDLES = Arcade.lv2
