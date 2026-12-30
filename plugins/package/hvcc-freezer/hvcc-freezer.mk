@@ -4,7 +4,7 @@
 #
 ######################################
 
-HVCC_FREEZER_VERSION = a78b8fee2bc59cc44b16d3a689e68625c50b0b5b
+HVCC_FREEZER_VERSION = 449ede9dbb6e6e7e8d6454fd41a9ac1d04c2ac0c
 HVCC_FREEZER_SITE = $(call github,mod-audio,hvcc-plugins,$(HVCC_FREEZER_VERSION))
 HVCC_FREEZER_DEPENDENCIES = dpf hvcc
 HVCC_FREEZER_BUNDLES = Freezer.lv2
