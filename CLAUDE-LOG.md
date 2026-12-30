@@ -346,3 +346,25 @@ Sessions 2026-09-30 → 2026-10-02. No changes to this repo's code; this entry r
   (Gain2x2 alone 12.0%). **1 xrun on every add** of WOW (6/6; Gain2x2 0/6, Freezer 2 on the first add then 0).
   João: noted, not blocking.
 - Beta (`"stable": false`); not published yet.
+
+## 2026-12-23 — João (Claude Code, joaomod Mac) — srmourasilva-plugins: Hept7 Switch added (beta), mod-audio fork
+- Hept7 Switch (Paulo Mateus, SrMouraSilva; Apache-2.0) was never in the store (shared through the MOD cloud builder,
+  forum t/13716). João, 2026-12-23: new plugin, beta first; the Starless-touch "Edit scene" report in the thread is not
+  blocking (Starless, not the official image).
+- Source → fork `mod-audio/plugins-lv2` (created today). Pin `212147e` unchanged (`identical` to the fork's `main`).
+  `hept7-switch.lv2` added to `_BUNDLES`. Gossiper and Tetr4 are unchanged (same pin, the patch only touches Hept7).
+- `01_hept7-forum-link.patch` (from `mod-audio/plugins-lv2` `joao/hept7-forum-link` `ca1b2f7`, Paulo's 92e9918
+  brought onto `main`): `modgui:discussionURL <https://forum.mod.audio/t/hept7-switch-plugin-in-mod-cloud-builder/13716>`,
+  the link in the manual (cover, specs row; `manual.html` rebuilt), 1.0.37 → 1.0.39. Sent to the author as
+  SrMouraSilva/plugins-lv2#17. Drop the patch at the pin that includes it.
+- Local builds of `ca1b2f7` OK (Dwarf, Duo X, Duo); the Dwarf build from this recipe (`212147e` + patch) is
+  byte-identical to the `ca1b2f7` bundle. Unit tests (`~/mod-workdir-logs/test-hept7.sh`), 128 frames, default board:
+  Dwarf v1.14.0.3373, Duo X v1.14.0.3373, Duo v1.14.0.3364: install, 0.39, 8 CV out, 11 port groups, HTML manual served
+  (md5 = bundle), discussionURL reported, 3 factory presets load (DIP grids and labels right), selectors exclusive,
+  cycle button 1→7→1, Previous 1→7, bypass ×4, GUI with no broken images: 0 xruns on all three. João checked a
+  footswitch on the Dwarf: the cycle button and Next act on the first press.
+- Beta (`"stable": false`); not published yet.
+
+## 2026-12-30 — João (Mac) — hvcc-wow: ready for beta
+- Jacube confirmed ISC (2026-12-28, to João). João's listen check on the Dwarf: OK. mod-audio/hvcc-plugins#4 merged; pin → `b44c51c`
+  (`main`), WOW's files identical to the tested `c3fb070`. Beta (`"stable": false`); not published yet.

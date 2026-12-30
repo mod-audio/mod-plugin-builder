@@ -4,7 +4,7 @@
 #
 ######################################
 
-HVCC_WOW_VERSION = c3fb0703ec9b75bf1c87f200aeb63ce6d7895d5e
+HVCC_WOW_VERSION = b44c51c57eda0aa7a4b921813b2798d1ae8ec289
 HVCC_WOW_SITE = $(call github,mod-audio,hvcc-plugins,$(HVCC_WOW_VERSION))
 HVCC_WOW_DEPENDENCIES = dpf hvcc
 HVCC_WOW_BUNDLES = WOW.lv2
