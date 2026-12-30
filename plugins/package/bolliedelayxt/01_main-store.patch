@@ -1,0 +1,1148 @@
+diff --git a/Makefile b/Makefile
+index b59429d..3703cfc 100644
+--- a/Makefile
++++ b/Makefile
+@@ -17,7 +17,7 @@ build: bolliedelayxt
+ # --------------------------------------------------------------
+ # bolliedelayxt build rules
+ 
+-bolliedelayxt: $(BUILDDIR) $(BUILDDIR)/bolliedelayxt$(LIB_EXT) $(BUILDDIR)/manifest.ttl $(BUILDDIR)/modgui.ttl $(BUILDDIR)/bolliedelayxt.ttl $(BUILDDIR)/modgui
++bolliedelayxt: $(BUILDDIR) $(BUILDDIR)/bolliedelayxt$(LIB_EXT) $(BUILDDIR)/manifest.ttl $(BUILDDIR)/modgui.ttl $(BUILDDIR)/bolliedelayxt.ttl presets $(BUILDDIR)/modgui
+ 
+ $(BUILDDIR):
+ 	mkdir -p $(BUILDDIR)
+@@ -40,6 +40,9 @@ $(BUILDDIR)/modgui.ttl: lv2ttl/modgui.ttl.in
+ $(BUILDDIR)/bolliedelayxt.ttl: lv2ttl/bolliedelayxt.ttl
+ 	cp $< $@
+ 
++presets: $(BUILDDIR)
++	cp lv2ttl/*-preset.ttl $(BUILDDIR)/
++
+ $(BUILDDIR)/modgui: modgui
+ 	mkdir -p $@ 
+ 	cp -rv $^/* $@/
+diff --git a/lv2ttl/ambient_wash-preset.ttl b/lv2ttl/ambient_wash-preset.ttl
+new file mode 100644
+index 0000000..2ab2bf9
+--- /dev/null
++++ b/lv2ttl/ambient_wash-preset.ttl
+@@ -0,0 +1,84 @@
++@prefix lv2:  <http://lv2plug.in/ns/lv2core#> .
++@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
++@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
++
++<ambient_wash-preset>
++    a pset:Preset ;
++    lv2:appliesTo <https://ca9.eu/lv2/bolliedelayxt> ;
++    rdfs:label "Ambient Wash" ;
++    lv2:port [
++        lv2:symbol "CP_TEMPO_MODE" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_PING_PONG" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_TEMPO_USER" ;
++        pset:value 120
++    ] , [
++        lv2:symbol "CP_TEMPO_DIV_CH1" ;
++        pset:value 5
++    ] , [
++        lv2:symbol "CP_TEMPO_DIV_CH2" ;
++        pset:value 3
++    ] , [
++        lv2:symbol "CP_FB" ;
++        pset:value 60
++    ] , [
++        lv2:symbol "CP_CF" ;
++        pset:value 22
++    ] , [
++        lv2:symbol "CP_GAIN_DRY" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_GAIN_WET" ;
++        pset:value -9
++    ] , [
++        lv2:symbol "CP_MOD_ON" ;
++        pset:value 1
++    ] , [
++        lv2:symbol "CP_MOD_PHASE" ;
++        pset:value 1
++    ] , [
++        lv2:symbol "CP_MOD_DEPTH" ;
++        pset:value 2.5
++    ] , [
++        lv2:symbol "CP_MOD_RATE" ;
++        pset:value 0.3
++    ] , [
++        lv2:symbol "CP_HCF_PRE_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_HCF_PRE_FREQ" ;
++        pset:value 7500
++    ] , [
++        lv2:symbol "CP_HCF_PRE_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_LCF_PRE_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_LCF_PRE_FREQ" ;
++        pset:value 20
++    ] , [
++        lv2:symbol "CP_LCF_PRE_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_HCF_FB_ON" ;
++        pset:value 1
++    ] , [
++        lv2:symbol "CP_HCF_FB_FREQ" ;
++        pset:value 3000
++    ] , [
++        lv2:symbol "CP_HCF_FB_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_LCF_FB_ON" ;
++        pset:value 1
++    ] , [
++        lv2:symbol "CP_LCF_FB_FREQ" ;
++        pset:value 150
++    ] , [
++        lv2:symbol "CP_LCF_FB_Q" ;
++        pset:value 0.707
++    ] .
+diff --git a/lv2ttl/bolliedelayxt.ttl b/lv2ttl/bolliedelayxt.ttl
+index 7ffcfb5..a17ddf9 100644
+--- a/lv2ttl/bolliedelayxt.ttl
++++ b/lv2ttl/bolliedelayxt.ttl
+@@ -1,6 +1,7 @@
+ @prefix doap: <http://usefulinc.com/ns/doap#> .
+ @prefix foaf: <http://xmlns.com/foaf/0.1/> .
+ @prefix lv2: <http://lv2plug.in/ns/lv2core#> .
++@prefix pg: <http://lv2plug.in/ns/ext/port-groups#> .
+ @prefix pprop: <http://lv2plug.in/ns/ext/port-props#> .
+ @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+ @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@@ -18,7 +19,7 @@
+     a lv2:Plugin, lv2:DelayPlugin, doap:Project;
+     doap:license <http://usefulinc.com/doap/licenses/gpl> ;
+     doap:maintainer <http://ca9.eu/bollie#me> ;
+-    lv2:microVersion 1 ; lv2:minorVersion 0 ;
++    lv2:microVersion 2 ; lv2:minorVersion 0 ;
+     doap:name "Bollie Delay XT";
+     lv2:optionalFeature lv2:hardRTCapable ;
+     lv2:port [
+@@ -61,6 +62,7 @@
+             lv2:ControlPort ;
+         lv2:index 5 ;
+         lv2:symbol "CP_TRAILS" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_delay> ;
+         lv2:name "Trails" ;
+         lv2:default 0 ;
+         lv2:minimum 0 ;
+@@ -71,6 +73,7 @@
+             lv2:ControlPort ;
+         lv2:index 6 ;
+         lv2:symbol "CP_TEMPO_MODE" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_tempo> ;
+         lv2:name "Tempo Mode" ;
+         lv2:default 0 ;
+         lv2:minimum 0 ;
+@@ -90,6 +93,7 @@
+             lv2:ControlPort ;
+         lv2:index 7 ;
+         lv2:symbol "CP_PING_PONG" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_delay> ;
+         lv2:name "Ping Pong on" ;
+         lv2:default 0 ;
+         lv2:minimum 0 ;
+@@ -100,6 +104,7 @@
+             lv2:ControlPort ;
+         lv2:index 8 ;
+         lv2:symbol "CP_TEMPO_HOST" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_tempo> ;
+         lv2:name "Host/MOD-Tempo";
+         lv2:default 120 ;
+         lv2:minimum 20 ;
+@@ -112,6 +117,7 @@
+             lv2:ControlPort ;
+         lv2:index 9 ;
+         lv2:symbol "CP_TEMPO_USER" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_tempo> ;
+         lv2:name "User-Tempo";
+         lv2:default 120 ;
+         lv2:minimum 20 ;
+@@ -122,6 +128,7 @@
+             lv2:ControlPort ;
+         lv2:index 10 ;
+         lv2:symbol "CP_TEMPO_DIV_CH1" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_tempo> ;
+         lv2:name "Div. Ch. 1" ;
+         lv2:default 3 ;
+         lv2:minimum 0 ;
+@@ -193,6 +200,7 @@
+             lv2:ControlPort ;
+         lv2:index 11 ;
+         lv2:symbol "CP_TEMPO_DIV_CH2" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_tempo> ;
+         lv2:name "Div. Ch. 2" ;
+         lv2:default 3 ;
+         lv2:minimum 0 ;
+@@ -264,6 +272,7 @@
+             lv2:ControlPort ;
+         lv2:index 12 ;
+         lv2:symbol "CP_FB" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_delay> ;
+         lv2:name "Feedback" ;
+         lv2:default 50.00 ;
+         lv2:minimum 0.00 ;
+@@ -274,6 +283,7 @@
+             lv2:ControlPort ;
+         lv2:index 13 ;
+         lv2:symbol "CP_CF" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_delay> ;
+         lv2:name "Crossfeed" ;
+         lv2:default 5.00 ;
+         lv2:minimum 0.00 ;
+@@ -284,6 +294,7 @@
+             lv2:ControlPort ;
+         lv2:index 14 ;
+         lv2:symbol "CP_GAIN_DRY" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_mix> ;
+         lv2:name "Dry Gain" ;
+         lv2:default 0.0 ;
+         lv2:minimum -97.0 ;
+@@ -294,6 +305,7 @@
+             lv2:ControlPort ;
+         lv2:index 15 ;
+         lv2:symbol "CP_GAIN_WET" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_mix> ;
+         lv2:name "Wet Gain" ;
+         lv2:default -12.0 ;
+         lv2:minimum -97.0 ;
+@@ -304,6 +316,7 @@
+             lv2:ControlPort ;
+         lv2:index 16 ;
+         lv2:symbol "CP_MOD_ON" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_modulation> ;
+         lv2:name "Modulation on" ;
+         lv2:default 0 ;
+         lv2:minimum 0 ;
+@@ -314,6 +327,7 @@
+             lv2:ControlPort ;
+         lv2:index 17 ;
+         lv2:symbol "CP_MOD_PHASE" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_modulation> ;
+         lv2:name "Modulation Phase" ;
+         lv2:default 0 ;
+         lv2:minimum 0 ;
+@@ -324,6 +338,7 @@
+             lv2:ControlPort ;
+         lv2:index 18 ;
+         lv2:symbol "CP_MOD_DEPTH" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_modulation> ;
+         lv2:name "Mod. Depth" ;
+         lv2:default 2.0 ;
+         lv2:minimum 0.1 ;
+@@ -334,6 +349,7 @@
+             lv2:ControlPort ;
+         lv2:index 19 ;
+         lv2:symbol "CP_MOD_RATE" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_modulation> ;
+         lv2:name "Mod. Rate" ;
+         lv2:default 0.1 ;
+         lv2:minimum 0.1 ;
+@@ -345,6 +361,7 @@
+             lv2:ControlPort ;
+         lv2:index 20 ;
+         lv2:symbol "CP_HCF_PRE_ON" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_hcf_pre> ;
+         lv2:name "High Cut Pre On" ;
+         lv2:default 0 ;
+         lv2:minimum 0 ;
+@@ -355,6 +372,7 @@
+             lv2:ControlPort ;
+         lv2:index 21 ;
+         lv2:symbol "CP_HCF_PRE_FREQ" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_hcf_pre> ;
+         lv2:name "High Cut Pre Freq." ;
+         lv2:default 7500.0 ;
+         lv2:minimum 200.0 ;
+@@ -366,6 +384,7 @@
+             lv2:ControlPort ;
+         lv2:index 22 ;
+         lv2:symbol "CP_HCF_PRE_Q" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_hcf_pre> ;
+         lv2:name "High Cut Pre Q." ;
+         lv2:default 0.707 ;
+         lv2:minimum 0.01 ;
+@@ -376,6 +395,7 @@
+             lv2:ControlPort ;
+         lv2:index 23 ;
+         lv2:symbol "CP_LCF_PRE_ON" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_lcf_pre> ;
+         lv2:name "Low Cut Pre On" ;
+         lv2:default 0 ;
+         lv2:minimum 0 ;
+@@ -386,6 +406,7 @@
+             lv2:ControlPort ;
+         lv2:index 24 ;
+         lv2:symbol "CP_LCF_PRE_FREQ" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_lcf_pre> ;
+         lv2:name "Low Cut Pre Freq." ;
+         lv2:default 20.000 ;
+         lv2:minimum 20.000 ;
+@@ -397,6 +418,7 @@
+             lv2:ControlPort ;
+         lv2:index 25 ;
+         lv2:symbol "CP_LCF_PRE_Q" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_lcf_pre> ;
+         lv2:name "Low Cut Pre Q." ;
+         lv2:default 0.707 ;
+         lv2:minimum 0.01 ;
+@@ -407,6 +429,7 @@
+             lv2:ControlPort ;
+         lv2:index 26 ;
+         lv2:symbol "CP_HCF_FB_ON" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_hcf_fb> ;
+         lv2:name "High Cut Feedback On" ;
+         lv2:default 0 ;
+         lv2:minimum 0 ;
+@@ -417,6 +440,7 @@
+             lv2:ControlPort ;
+         lv2:index 27 ;
+         lv2:symbol "CP_HCF_FB_FREQ" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_hcf_fb> ;
+         lv2:name "High Cut Feedback Freq." ;
+         lv2:default 7500.0 ;
+         lv2:minimum 200.0 ;
+@@ -428,6 +452,7 @@
+             lv2:ControlPort ;
+         lv2:index 28 ;
+         lv2:symbol "CP_HCF_FB_Q" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_hcf_fb> ;
+         lv2:name "High Cut Feedback Q." ;
+         lv2:default 0.707 ;
+         lv2:minimum 0.01 ;
+@@ -438,6 +463,7 @@
+             lv2:ControlPort ;
+         lv2:index 29 ;
+         lv2:symbol "CP_LCF_FB_ON" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_lcf_fb> ;
+         lv2:name "Low Cut Feedback On" ;
+         lv2:default 0 ;
+         lv2:minimum 0 ;
+@@ -448,6 +474,7 @@
+             lv2:ControlPort ;
+         lv2:index 30 ;
+         lv2:symbol "CP_LCF_FB_FREQ" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_lcf_fb> ;
+         lv2:name "Low Cut Feedback Freq." ;
+         lv2:default 20.000 ;
+         lv2:minimum 20.000 ;
+@@ -459,6 +486,7 @@
+             lv2:ControlPort ;
+         lv2:index 31 ;
+         lv2:symbol "CP_LCF_FB_Q" ;
++        pg:group <https://ca9.eu/lv2/bolliedelayxt#group_lcf_fb> ;
+         lv2:name "Low Cut Feedback Q." ;
+         lv2:default 0.707 ;
+         lv2:minimum 0.01 ;
+@@ -477,3 +505,43 @@
+     ] ;
+     rdfs:comment '''This stereo tempo delay features high pass and low pass filters as well as host tempo. This extended version features also modulation and clickless bypass as well als a trail mode. Be careful with the latter, as it will only fade out the signal to the delay buffers. Dry gain will be left untouched then and processing will continue to work in the background. 
+     Enjoy! :-) And feedback is always welcome.''' .
++
++<https://ca9.eu/lv2/bolliedelayxt#group_tempo>
++    a pg:InputGroup ;
++    lv2:name "Tempo" ;
++    lv2:symbol "group_tempo" .
++
++<https://ca9.eu/lv2/bolliedelayxt#group_delay>
++    a pg:InputGroup ;
++    lv2:name "Delay" ;
++    lv2:symbol "group_delay" .
++
++<https://ca9.eu/lv2/bolliedelayxt#group_mix>
++    a pg:InputGroup ;
++    lv2:name "Mix" ;
++    lv2:symbol "group_mix" .
++
++<https://ca9.eu/lv2/bolliedelayxt#group_modulation>
++    a pg:InputGroup ;
++    lv2:name "Modulation" ;
++    lv2:symbol "group_modulation" .
++
++<https://ca9.eu/lv2/bolliedelayxt#group_hcf_pre>
++    a pg:InputGroup ;
++    lv2:name "High cut (delay input)" ;
++    lv2:symbol "group_hcf_pre" .
++
++<https://ca9.eu/lv2/bolliedelayxt#group_lcf_pre>
++    a pg:InputGroup ;
++    lv2:name "Low cut (delay input)" ;
++    lv2:symbol "group_lcf_pre" .
++
++<https://ca9.eu/lv2/bolliedelayxt#group_hcf_fb>
++    a pg:InputGroup ;
++    lv2:name "High cut (feedback)" ;
++    lv2:symbol "group_hcf_fb" .
++
++<https://ca9.eu/lv2/bolliedelayxt#group_lcf_fb>
++    a pg:InputGroup ;
++    lv2:name "Low cut (feedback)" ;
++    lv2:symbol "group_lcf_fb" .
+diff --git a/lv2ttl/dark_echo-preset.ttl b/lv2ttl/dark_echo-preset.ttl
+new file mode 100644
+index 0000000..ecbfc95
+--- /dev/null
++++ b/lv2ttl/dark_echo-preset.ttl
+@@ -0,0 +1,84 @@
++@prefix lv2:  <http://lv2plug.in/ns/lv2core#> .
++@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
++@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
++
++<dark_echo-preset>
++    a pset:Preset ;
++    lv2:appliesTo <https://ca9.eu/lv2/bolliedelayxt> ;
++    rdfs:label "Dark Echo" ;
++    lv2:port [
++        lv2:symbol "CP_TEMPO_MODE" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_PING_PONG" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_TEMPO_USER" ;
++        pset:value 120
++    ] , [
++        lv2:symbol "CP_TEMPO_DIV_CH1" ;
++        pset:value 3
++    ] , [
++        lv2:symbol "CP_TEMPO_DIV_CH2" ;
++        pset:value 3
++    ] , [
++        lv2:symbol "CP_FB" ;
++        pset:value 40
++    ] , [
++        lv2:symbol "CP_CF" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_GAIN_DRY" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_GAIN_WET" ;
++        pset:value -10
++    ] , [
++        lv2:symbol "CP_MOD_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_MOD_PHASE" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_MOD_DEPTH" ;
++        pset:value 2
++    ] , [
++        lv2:symbol "CP_MOD_RATE" ;
++        pset:value 0.1
++    ] , [
++        lv2:symbol "CP_HCF_PRE_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_HCF_PRE_FREQ" ;
++        pset:value 7500
++    ] , [
++        lv2:symbol "CP_HCF_PRE_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_LCF_PRE_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_LCF_PRE_FREQ" ;
++        pset:value 20
++    ] , [
++        lv2:symbol "CP_LCF_PRE_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_HCF_FB_ON" ;
++        pset:value 1
++    ] , [
++        lv2:symbol "CP_HCF_FB_FREQ" ;
++        pset:value 2000
++    ] , [
++        lv2:symbol "CP_HCF_FB_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_LCF_FB_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_LCF_FB_FREQ" ;
++        pset:value 20
++    ] , [
++        lv2:symbol "CP_LCF_FB_Q" ;
++        pset:value 0.707
++    ] .
+diff --git a/lv2ttl/default-preset.ttl b/lv2ttl/default-preset.ttl
+new file mode 100644
+index 0000000..ed83d43
+--- /dev/null
++++ b/lv2ttl/default-preset.ttl
+@@ -0,0 +1,84 @@
++@prefix lv2:  <http://lv2plug.in/ns/lv2core#> .
++@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
++@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
++
++<default-preset>
++    a pset:Preset ;
++    lv2:appliesTo <https://ca9.eu/lv2/bolliedelayxt> ;
++    rdfs:label "Default" ;
++    lv2:port [
++        lv2:symbol "CP_TEMPO_MODE" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_PING_PONG" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_TEMPO_USER" ;
++        pset:value 120
++    ] , [
++        lv2:symbol "CP_TEMPO_DIV_CH1" ;
++        pset:value 3
++    ] , [
++        lv2:symbol "CP_TEMPO_DIV_CH2" ;
++        pset:value 3
++    ] , [
++        lv2:symbol "CP_FB" ;
++        pset:value 50
++    ] , [
++        lv2:symbol "CP_CF" ;
++        pset:value 5
++    ] , [
++        lv2:symbol "CP_GAIN_DRY" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_GAIN_WET" ;
++        pset:value -12
++    ] , [
++        lv2:symbol "CP_MOD_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_MOD_PHASE" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_MOD_DEPTH" ;
++        pset:value 2
++    ] , [
++        lv2:symbol "CP_MOD_RATE" ;
++        pset:value 0.1
++    ] , [
++        lv2:symbol "CP_HCF_PRE_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_HCF_PRE_FREQ" ;
++        pset:value 7500
++    ] , [
++        lv2:symbol "CP_HCF_PRE_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_LCF_PRE_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_LCF_PRE_FREQ" ;
++        pset:value 20
++    ] , [
++        lv2:symbol "CP_LCF_PRE_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_HCF_FB_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_HCF_FB_FREQ" ;
++        pset:value 7500
++    ] , [
++        lv2:symbol "CP_HCF_FB_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_LCF_FB_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_LCF_FB_FREQ" ;
++        pset:value 20
++    ] , [
++        lv2:symbol "CP_LCF_FB_Q" ;
++        pset:value 0.707
++    ] .
+diff --git a/lv2ttl/dotted_eighth-preset.ttl b/lv2ttl/dotted_eighth-preset.ttl
+new file mode 100644
+index 0000000..be72cd6
+--- /dev/null
++++ b/lv2ttl/dotted_eighth-preset.ttl
+@@ -0,0 +1,84 @@
++@prefix lv2:  <http://lv2plug.in/ns/lv2core#> .
++@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
++@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
++
++<dotted_eighth-preset>
++    a pset:Preset ;
++    lv2:appliesTo <https://ca9.eu/lv2/bolliedelayxt> ;
++    rdfs:label "Dotted Eighth" ;
++    lv2:port [
++        lv2:symbol "CP_TEMPO_MODE" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_PING_PONG" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_TEMPO_USER" ;
++        pset:value 120
++    ] , [
++        lv2:symbol "CP_TEMPO_DIV_CH1" ;
++        pset:value 8
++    ] , [
++        lv2:symbol "CP_TEMPO_DIV_CH2" ;
++        pset:value 8
++    ] , [
++        lv2:symbol "CP_FB" ;
++        pset:value 30
++    ] , [
++        lv2:symbol "CP_CF" ;
++        pset:value 5
++    ] , [
++        lv2:symbol "CP_GAIN_DRY" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_GAIN_WET" ;
++        pset:value -6
++    ] , [
++        lv2:symbol "CP_MOD_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_MOD_PHASE" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_MOD_DEPTH" ;
++        pset:value 2
++    ] , [
++        lv2:symbol "CP_MOD_RATE" ;
++        pset:value 0.1
++    ] , [
++        lv2:symbol "CP_HCF_PRE_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_HCF_PRE_FREQ" ;
++        pset:value 7500
++    ] , [
++        lv2:symbol "CP_HCF_PRE_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_LCF_PRE_ON" ;
++        pset:value 1
++    ] , [
++        lv2:symbol "CP_LCF_PRE_FREQ" ;
++        pset:value 200
++    ] , [
++        lv2:symbol "CP_LCF_PRE_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_HCF_FB_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_HCF_FB_FREQ" ;
++        pset:value 7500
++    ] , [
++        lv2:symbol "CP_HCF_FB_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_LCF_FB_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_LCF_FB_FREQ" ;
++        pset:value 20
++    ] , [
++        lv2:symbol "CP_LCF_FB_Q" ;
++        pset:value 0.707
++    ] .
+diff --git a/lv2ttl/manifest.ttl.in b/lv2ttl/manifest.ttl.in
+index cb24098..a09eccc 100644
+--- a/lv2ttl/manifest.ttl.in
++++ b/lv2ttl/manifest.ttl.in
+@@ -1,7 +1,56 @@
+ @prefix lv2:  <http://lv2plug.in/ns/lv2core#> .
++@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
+ @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+ 
+ <https://ca9.eu/lv2/bolliedelayxt>
+ 	a lv2:Plugin ;
+ 	lv2:binary <bolliedelayxt@LIB_EXT@>  ;
+ 	rdfs:seeAlso <bolliedelayxt.ttl>, <modgui.ttl> .
++
++<default-preset>
++    a pset:Preset ;
++    lv2:appliesTo <https://ca9.eu/lv2/bolliedelayxt> ;
++    rdfs:label "Default" ;
++    rdfs:seeAlso <default-preset.ttl> .
++
++<dark_echo-preset>
++    a pset:Preset ;
++    lv2:appliesTo <https://ca9.eu/lv2/bolliedelayxt> ;
++    rdfs:label "Dark Echo" ;
++    rdfs:seeAlso <dark_echo-preset.ttl> .
++
++<dotted_eighth-preset>
++    a pset:Preset ;
++    lv2:appliesTo <https://ca9.eu/lv2/bolliedelayxt> ;
++    rdfs:label "Dotted Eighth" ;
++    rdfs:seeAlso <dotted_eighth-preset.ttl> .
++
++<wide_stereo-preset>
++    a pset:Preset ;
++    lv2:appliesTo <https://ca9.eu/lv2/bolliedelayxt> ;
++    rdfs:label "Wide Stereo" ;
++    rdfs:seeAlso <wide_stereo-preset.ttl> .
++
++<ping_pong-preset>
++    a pset:Preset ;
++    lv2:appliesTo <https://ca9.eu/lv2/bolliedelayxt> ;
++    rdfs:label "Ping Pong" ;
++    rdfs:seeAlso <ping_pong-preset.ttl> .
++
++<slapback-preset>
++    a pset:Preset ;
++    lv2:appliesTo <https://ca9.eu/lv2/bolliedelayxt> ;
++    rdfs:label "Slapback" ;
++    rdfs:seeAlso <slapback-preset.ttl> .
++
++<ambient_wash-preset>
++    a pset:Preset ;
++    lv2:appliesTo <https://ca9.eu/lv2/bolliedelayxt> ;
++    rdfs:label "Ambient Wash" ;
++    rdfs:seeAlso <ambient_wash-preset.ttl> .
++
++<radio_echo-preset>
++    a pset:Preset ;
++    lv2:appliesTo <https://ca9.eu/lv2/bolliedelayxt> ;
++    rdfs:label "Radio Echo" ;
++    rdfs:seeAlso <radio_echo-preset.ttl> .
+diff --git a/lv2ttl/modgui.ttl.in b/lv2ttl/modgui.ttl.in
+index a329a0a..aa031cb 100644
+--- a/lv2ttl/modgui.ttl.in
++++ b/lv2ttl/modgui.ttl.in
+@@ -11,6 +11,8 @@
+         modgui:thumbnail <modgui/thumbnail-bolliedelayxt.png> ;
+         modgui:brand "Bollie" ;
+         modgui:label "Delay XT" ;
++        modgui:discussionURL <https://forum.mod.audio/t/bollie-delay-xt-getting-out-of-beta/9208> ;
++        modgui:documentation <modgui/manual.html> ;
+         modgui:monitoredOutputs [
+             lv2:symbol "CP_TEMPO_OUT" ;
+         ] ; 
+diff --git a/lv2ttl/ping_pong-preset.ttl b/lv2ttl/ping_pong-preset.ttl
+new file mode 100644
+index 0000000..53ff7e3
+--- /dev/null
++++ b/lv2ttl/ping_pong-preset.ttl
+@@ -0,0 +1,84 @@
++@prefix lv2:  <http://lv2plug.in/ns/lv2core#> .
++@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
++@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
++
++<ping_pong-preset>
++    a pset:Preset ;
++    lv2:appliesTo <https://ca9.eu/lv2/bolliedelayxt> ;
++    rdfs:label "Ping Pong" ;
++    lv2:port [
++        lv2:symbol "CP_TEMPO_MODE" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_PING_PONG" ;
++        pset:value 1
++    ] , [
++        lv2:symbol "CP_TEMPO_USER" ;
++        pset:value 120
++    ] , [
++        lv2:symbol "CP_TEMPO_DIV_CH1" ;
++        pset:value 6
++    ] , [
++        lv2:symbol "CP_TEMPO_DIV_CH2" ;
++        pset:value 6
++    ] , [
++        lv2:symbol "CP_FB" ;
++        pset:value 50
++    ] , [
++        lv2:symbol "CP_CF" ;
++        pset:value 60
++    ] , [
++        lv2:symbol "CP_GAIN_DRY" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_GAIN_WET" ;
++        pset:value -12
++    ] , [
++        lv2:symbol "CP_MOD_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_MOD_PHASE" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_MOD_DEPTH" ;
++        pset:value 2
++    ] , [
++        lv2:symbol "CP_MOD_RATE" ;
++        pset:value 0.1
++    ] , [
++        lv2:symbol "CP_HCF_PRE_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_HCF_PRE_FREQ" ;
++        pset:value 7500
++    ] , [
++        lv2:symbol "CP_HCF_PRE_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_LCF_PRE_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_LCF_PRE_FREQ" ;
++        pset:value 20
++    ] , [
++        lv2:symbol "CP_LCF_PRE_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_HCF_FB_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_HCF_FB_FREQ" ;
++        pset:value 7500
++    ] , [
++        lv2:symbol "CP_HCF_FB_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_LCF_FB_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_LCF_FB_FREQ" ;
++        pset:value 20
++    ] , [
++        lv2:symbol "CP_LCF_FB_Q" ;
++        pset:value 0.707
++    ] .
+diff --git a/lv2ttl/radio_echo-preset.ttl b/lv2ttl/radio_echo-preset.ttl
+new file mode 100644
+index 0000000..e56133a
+--- /dev/null
++++ b/lv2ttl/radio_echo-preset.ttl
+@@ -0,0 +1,84 @@
++@prefix lv2:  <http://lv2plug.in/ns/lv2core#> .
++@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
++@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
++
++<radio_echo-preset>
++    a pset:Preset ;
++    lv2:appliesTo <https://ca9.eu/lv2/bolliedelayxt> ;
++    rdfs:label "Radio Echo" ;
++    lv2:port [
++        lv2:symbol "CP_TEMPO_MODE" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_PING_PONG" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_TEMPO_USER" ;
++        pset:value 120
++    ] , [
++        lv2:symbol "CP_TEMPO_DIV_CH1" ;
++        pset:value 6
++    ] , [
++        lv2:symbol "CP_TEMPO_DIV_CH2" ;
++        pset:value 6
++    ] , [
++        lv2:symbol "CP_FB" ;
++        pset:value 55
++    ] , [
++        lv2:symbol "CP_CF" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_GAIN_DRY" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_GAIN_WET" ;
++        pset:value -6
++    ] , [
++        lv2:symbol "CP_MOD_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_MOD_PHASE" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_MOD_DEPTH" ;
++        pset:value 2
++    ] , [
++        lv2:symbol "CP_MOD_RATE" ;
++        pset:value 0.1
++    ] , [
++        lv2:symbol "CP_HCF_PRE_ON" ;
++        pset:value 1
++    ] , [
++        lv2:symbol "CP_HCF_PRE_FREQ" ;
++        pset:value 2500
++    ] , [
++        lv2:symbol "CP_HCF_PRE_Q" ;
++        pset:value 1.2
++    ] , [
++        lv2:symbol "CP_LCF_PRE_ON" ;
++        pset:value 1
++    ] , [
++        lv2:symbol "CP_LCF_PRE_FREQ" ;
++        pset:value 500
++    ] , [
++        lv2:symbol "CP_LCF_PRE_Q" ;
++        pset:value 1.2
++    ] , [
++        lv2:symbol "CP_HCF_FB_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_HCF_FB_FREQ" ;
++        pset:value 7500
++    ] , [
++        lv2:symbol "CP_HCF_FB_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_LCF_FB_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_LCF_FB_FREQ" ;
++        pset:value 20
++    ] , [
++        lv2:symbol "CP_LCF_FB_Q" ;
++        pset:value 0.707
++    ] .
+diff --git a/lv2ttl/slapback-preset.ttl b/lv2ttl/slapback-preset.ttl
+new file mode 100644
+index 0000000..52ed23b
+--- /dev/null
++++ b/lv2ttl/slapback-preset.ttl
+@@ -0,0 +1,84 @@
++@prefix lv2:  <http://lv2plug.in/ns/lv2core#> .
++@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
++@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
++
++<slapback-preset>
++    a pset:Preset ;
++    lv2:appliesTo <https://ca9.eu/lv2/bolliedelayxt> ;
++    rdfs:label "Slapback" ;
++    lv2:port [
++        lv2:symbol "CP_TEMPO_MODE" ;
++        pset:value 1
++    ] , [
++        lv2:symbol "CP_PING_PONG" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_TEMPO_USER" ;
++        pset:value 500
++    ] , [
++        lv2:symbol "CP_TEMPO_DIV_CH1" ;
++        pset:value 3
++    ] , [
++        lv2:symbol "CP_TEMPO_DIV_CH2" ;
++        pset:value 3
++    ] , [
++        lv2:symbol "CP_FB" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_CF" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_GAIN_DRY" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_GAIN_WET" ;
++        pset:value -6
++    ] , [
++        lv2:symbol "CP_MOD_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_MOD_PHASE" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_MOD_DEPTH" ;
++        pset:value 2
++    ] , [
++        lv2:symbol "CP_MOD_RATE" ;
++        pset:value 0.1
++    ] , [
++        lv2:symbol "CP_HCF_PRE_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_HCF_PRE_FREQ" ;
++        pset:value 7500
++    ] , [
++        lv2:symbol "CP_HCF_PRE_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_LCF_PRE_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_LCF_PRE_FREQ" ;
++        pset:value 20
++    ] , [
++        lv2:symbol "CP_LCF_PRE_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_HCF_FB_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_HCF_FB_FREQ" ;
++        pset:value 7500
++    ] , [
++        lv2:symbol "CP_HCF_FB_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_LCF_FB_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_LCF_FB_FREQ" ;
++        pset:value 20
++    ] , [
++        lv2:symbol "CP_LCF_FB_Q" ;
++        pset:value 0.707
++    ] .
+diff --git a/lv2ttl/wide_stereo-preset.ttl b/lv2ttl/wide_stereo-preset.ttl
+new file mode 100644
+index 0000000..3ab9061
+--- /dev/null
++++ b/lv2ttl/wide_stereo-preset.ttl
+@@ -0,0 +1,84 @@
++@prefix lv2:  <http://lv2plug.in/ns/lv2core#> .
++@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
++@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
++
++<wide_stereo-preset>
++    a pset:Preset ;
++    lv2:appliesTo <https://ca9.eu/lv2/bolliedelayxt> ;
++    rdfs:label "Wide Stereo" ;
++    lv2:port [
++        lv2:symbol "CP_TEMPO_MODE" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_PING_PONG" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_TEMPO_USER" ;
++        pset:value 120
++    ] , [
++        lv2:symbol "CP_TEMPO_DIV_CH1" ;
++        pset:value 3
++    ] , [
++        lv2:symbol "CP_TEMPO_DIV_CH2" ;
++        pset:value 8
++    ] , [
++        lv2:symbol "CP_FB" ;
++        pset:value 50
++    ] , [
++        lv2:symbol "CP_CF" ;
++        pset:value 20
++    ] , [
++        lv2:symbol "CP_GAIN_DRY" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_GAIN_WET" ;
++        pset:value -12
++    ] , [
++        lv2:symbol "CP_MOD_ON" ;
++        pset:value 1
++    ] , [
++        lv2:symbol "CP_MOD_PHASE" ;
++        pset:value 1
++    ] , [
++        lv2:symbol "CP_MOD_DEPTH" ;
++        pset:value 1.5
++    ] , [
++        lv2:symbol "CP_MOD_RATE" ;
++        pset:value 0.5
++    ] , [
++        lv2:symbol "CP_HCF_PRE_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_HCF_PRE_FREQ" ;
++        pset:value 7500
++    ] , [
++        lv2:symbol "CP_HCF_PRE_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_LCF_PRE_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_LCF_PRE_FREQ" ;
++        pset:value 20
++    ] , [
++        lv2:symbol "CP_LCF_PRE_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_HCF_FB_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_HCF_FB_FREQ" ;
++        pset:value 7500
++    ] , [
++        lv2:symbol "CP_HCF_FB_Q" ;
++        pset:value 0.707
++    ] , [
++        lv2:symbol "CP_LCF_FB_ON" ;
++        pset:value 0
++    ] , [
++        lv2:symbol "CP_LCF_FB_FREQ" ;
++        pset:value 20
++    ] , [
++        lv2:symbol "CP_LCF_FB_Q" ;
++        pset:value 0.707
++    ] .
+diff --git a/modgui/bolliedelayxt.css b/modgui/bolliedelayxt.css
+index c7855c8..20c71c3 100644
+--- a/modgui/bolliedelayxt.css
++++ b/modgui/bolliedelayxt.css
+@@ -89,6 +89,15 @@
+     z-index:30;
+ }
+ 
++/* The on/off switch: MOD UI marks it "on" while the plugin is bypassed, so its frames are the other way round than for
++   the other switches: lever up = plugin on, lever down = bypassed (forum t/9208 #4) */
++.bolliedelayxt .mod-toggle.bypass {
++    background-position: top center;
++}
++.bolliedelayxt .mod-toggle.bypass.on {
++    background-position: bottom center !important;
++}
++
+ 
+ /* = KNOBS
+ ================================================ */
+diff --git a/modgui/manual.html b/modgui/manual.html
+new file mode 100644
+index 0000000..de306cf
+--- /dev/null
++++ b/modgui/manual.html
+@@ -0,0 +1,11 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++<meta charset="utf-8">
++<title>Bollie Delay XT manual</title>
++<meta http-equiv="refresh" content="0; url=https://mod-audio.github.io/bolliedelayxt.lv2/bolliedelayxt/0.2/manual.html">
++</head>
++<body>
++<p>The manual is online: <a href="https://mod-audio.github.io/bolliedelayxt.lv2/bolliedelayxt/0.2/manual.html">https://mod-audio.github.io/bolliedelayxt.lv2/bolliedelayxt/0.2/manual.html</a></p>
++</body>
++</html>
+diff --git a/src/bollie-delay-xt.c b/src/bollie-delay-xt.c
+index f6eaafd..846f0f2 100644
+--- a/src/bollie-delay-xt.c
++++ b/src/bollie-delay-xt.c
+@@ -605,6 +605,8 @@ static void run(LV2_Handle instance, uint32_t n_samples) {
+     else {
+         // ping pong mode. We don't want any FB here
+         tgt_fb = 0;
++        // Apply the feedback control again when ping pong is switched off
++        self->cur_cp_fb = -1.f;
+     }
+     
+     // Crossfeed
