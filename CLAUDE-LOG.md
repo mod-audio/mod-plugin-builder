@@ -342,3 +342,10 @@ Sessions 2026-09-30 → 2026-10-02. No changes to this repo's code; this entry r
   cycle button 1→7→1, Previous 1→7, bypass ×4, GUI with no broken images: 0 xruns on all three. João checked a
   footswitch on the Dwarf: the cycle button and Next act on the first press.
 - Beta (`"stable": false`); not published yet.
+
+## 2026-12-30 — dm-TimeWarp for the main store: recipe prepared (João, Mac)
+- Branch `joao/dm-timewarp-main-store`, no pull request yet. Recipe builds from the fork `mod-audio/dm-TimeWarp`, pin `c4d4b61` →
+  `e83ed5f` (Dave's `main`; `identical` to the fork's `main`). `01_online-manual.patch`: forum link and a small page that forwards to the
+  online HTML manual (as for Taj Mahal); Dave's PDF is left out of the bundle.
+- Built for Dwarf, Duo X, Duo: `.so` byte-identical to the builds tested on the three units today (0 xruns in the usual tests).
+- Before the merge: Dave's OK on `e83ed5f`; the manual is not online yet (the address in the patch gives 404 until the release).

@@ -1,0 +1,26 @@
+--- a/lv2/dm-TimeWarp.lv2/modgui/manual.html
++++ b/lv2/dm-TimeWarp.lv2/modgui/manual.html
+@@ -0,0 +1,11 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++<meta charset="utf-8">
++<title>Manual</title>
++<meta http-equiv="refresh" content="0; url=https://mod-audio.github.io/dm-TimeWarp/dm-timewarp/1.3/manual.html">
++</head>
++<body>
++<p>The manual is online: <a href="https://mod-audio.github.io/dm-TimeWarp/dm-timewarp/1.3/manual.html">https://mod-audio.github.io/dm-TimeWarp/dm-timewarp/1.3/manual.html</a></p>
++</body>
++</html>
+--- a/lv2/dm-TimeWarp.lv2/modgui.ttl
++++ b/lv2/dm-TimeWarp.lv2/modgui.ttl
+@@ -4,7 +4,8 @@
+ <https://github.com/davemollen/dm-TimeWarp>
+     modgui:gui [
+         modgui:resourcesDirectory <modgui> ;
+-        modgui:documentation <modgui/mod-manual.pdf>;
++        modgui:documentation <modgui/manual.html> ;
++        modgui:discussionURL <https://forum.mod.audio/t/new-plugin-dm-timewarp/12833> ;
+         modgui:iconTemplate <modgui/icon-dm-timewarp.html> ;
+         modgui:stylesheet <modgui/stylesheet-dm-timewarp.css> ;
+         modgui:screenshot <modgui/screenshot-dm-timewarp.png> ;
