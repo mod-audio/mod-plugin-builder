@@ -112,7 +112,7 @@ index 0000000..2ab2bf9
 +        pset:value 0.707
 +    ] .
 diff --git a/lv2ttl/bolliedelayxt.ttl b/lv2ttl/bolliedelayxt.ttl
-index 7ffcfb5..a17ddf9 100644
+index 7ffcfb5..814047e 100644
 --- a/lv2ttl/bolliedelayxt.ttl
 +++ b/lv2ttl/bolliedelayxt.ttl
 @@ -1,6 +1,7 @@
@@ -128,7 +128,7 @@ index 7ffcfb5..a17ddf9 100644
      doap:license <http://usefulinc.com/doap/licenses/gpl> ;
      doap:maintainer <http://ca9.eu/bollie#me> ;
 -    lv2:microVersion 1 ; lv2:minorVersion 0 ;
-+    lv2:microVersion 2 ; lv2:minorVersion 0 ;
++    lv2:microVersion 0 ; lv2:minorVersion 1 ;
      doap:name "Bollie Delay XT";
      lv2:optionalFeature lv2:hardRTCapable ;
      lv2:port [
@@ -1118,7 +1118,7 @@ index c7855c8..20c71c3 100644
  ================================================ */
 diff --git a/modgui/manual.html b/modgui/manual.html
 new file mode 100644
-index 0000000..de306cf
+index 0000000..0c292de
 --- /dev/null
 +++ b/modgui/manual.html
 @@ -0,0 +1,11 @@
@@ -1127,10 +1127,10 @@ index 0000000..de306cf
 +<head>
 +<meta charset="utf-8">
 +<title>Bollie Delay XT manual</title>
-+<meta http-equiv="refresh" content="0; url=https://mod-audio.github.io/bolliedelayxt.lv2/bolliedelayxt/0.2/manual.html">
++<meta http-equiv="refresh" content="0; url=https://mod-audio.github.io/bolliedelayxt.lv2/bolliedelayxt/1.0/manual.html">
 +</head>
 +<body>
-+<p>The manual is online: <a href="https://mod-audio.github.io/bolliedelayxt.lv2/bolliedelayxt/0.2/manual.html">https://mod-audio.github.io/bolliedelayxt.lv2/bolliedelayxt/0.2/manual.html</a></p>
++<p>The manual is online: <a href="https://mod-audio.github.io/bolliedelayxt.lv2/bolliedelayxt/1.0/manual.html">https://mod-audio.github.io/bolliedelayxt.lv2/bolliedelayxt/1.0/manual.html</a></p>
 +</body>
 +</html>
 diff --git a/src/bollie-delay-xt.c b/src/bollie-delay-xt.c

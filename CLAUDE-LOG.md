@@ -396,9 +396,10 @@ Sessions 2026-09-30 → 2026-10-02. No changes to this repo's code; this entry r
 - Both recipes built from `b44c51c` for Dwarf, Duo X, Duo. hvcc builds are not byte-reproducible: the same source built twice gives a
   `.so` of the same size with some bytes changed, so an md5 can't be used to compare hvcc builds.
 
-## 2026-12-30 — João (MacBook) — bolliedelayxt 0.2 prepared for the main store (not published)
+## 2026-12-30 — João (MacBook) — bolliedelayxt 1.0 prepared for the main store (not published)
 - Recipe now builds from `mod-audio/bolliedelayxt.lv2` at Bollie's own `49c4885`, plus our changes: `01_main-store.patch`
   (port groups, 8 presets, forum link, online manual link, on/off switch drawing, Feedback fix after Ping Pong) and two
-  pictures in `modgui/`. Same content as branch `joao/main-store` of the fork (`5658626`).
+  pictures in `modgui/`. Same content as branch `joao/main-store` of the fork (`8c50948`).
 - Built for duo, duox, dwarf: every file except the binary identical to that branch. Unit tests: 0 xruns on
   Dwarf (DSP max 16.4%), Duo X (9.3%) and Duo (20.3%); presets, Feedback fix, Trails and web interface OK.
+- Numbered 1.0 for the main store (João); the unit tests ran on the same code numbered 0.2.
