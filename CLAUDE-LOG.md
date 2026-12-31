@@ -395,3 +395,9 @@ Sessions 2026-09-30 → 2026-10-02. No changes to this repo's code; this entry r
   (`main`), Arcade's files identical to the tested `3acb4d3`. Beta (`"stable": false`); not published yet.
 - Both recipes built from `b44c51c` for Dwarf, Duo X, Duo. hvcc builds are not byte-reproducible: the same source built twice gives a
   `.so` of the same size with some bytes changed, so an md5 can't be used to compare hvcc builds.
+
+## 2026-12-30 — João (Mac) — hvcc-freezer: 1.0 for the main store
+- Pin → `449ede9` (mod-audio/hvcc-plugins `main`, #7). The plugin files are identical to `a976811`, built locally for Dwarf, Duo X and
+  Duo and tested on all three (0 xruns in normal use; see `CLAUDE-LOG.md` there). New: Jacube's 2x look, 6 presets + Default, port
+  groups, forum link, `modgui:documentation` forwarding to the online manual. Target: main store (`"stable": true`).
+- No brand names in the description or the manual. Beta since 2026-11-25; no feedback in the forum thread since then.
